@@ -1,14 +1,13 @@
 {
   "name": "porfolio",
-  "version": "1.0.0",
-  "description": "Portfolio with Express backend",
+  "version": "2.0.0",
+  "description": "ReiKage portfolio with Express backend",
   "main": "server.js",
   "scripts": {
-    "start": "node database.js && node server.js",
-    "dev": "node database.js && node server.js"
+    "start": "node server.js",
+    "dev": "node server.js"
   },
   "dependencies": {
-    "express": "^4.18.2",
-    "sqlite3": "^5.1.6"
+    "express": "^4.18.2"
   }
 }

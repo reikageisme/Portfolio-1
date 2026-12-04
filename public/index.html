@@ -1,149 +1,197 @@
-<!--
-=========================================================
-* Portfolio Template - Tuấn Anh
-* Tối ưu hóa giao diện và trải nghiệm người dùng
-=========================================================
--->
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tuấn Anh - Profile</title>
+    <title>Phạm Tuấn Anh · ReiKage</title>
+    <meta name="description" content="Phạm Tuấn Anh (ReiKage) — Security Researcher, Founder of ACE Cyber Security. Adversarial ML, Edge AI security, AI SOC.">
+    <meta name="theme-color" content="#070b14">
+    <meta property="og:title" content="Phạm Tuấn Anh · ReiKage">
+    <meta property="og:description" content="Security Researcher · Founder @ ACE Cyber Security · Adversarial ML & Edge AI Security">
+    <meta property="og:image" content="/img/avata.jpg">
+    <meta property="og:type" content="profile">
     <link rel="icon" href="img/avata.jpg" type="image/jpeg">
+    <script>
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+            if (localStorage.getItem('lang') === 'en') document.documentElement.setAttribute('lang', 'en');
+        } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script src="https://cdn.jsdelivr.net/npm/simple-notify@1.0.4/dist/simple-notify.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@1.0.4/dist/simple-notify.css" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@1.0.4/dist/simple-notify.css">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
-<body class="loading dark">
-    <!-- Optimized Background -->
-    <div class="bg-optimized"></div>
+<body class="is-intro">
+    <!-- Background video (same footage as the original GIFs, real 60fps) -->
+    <div class="bg-layer" aria-hidden="true">
+        <video id="bgVideo" class="bg-video" data-beat muted loop playsinline autoplay preload="auto"
+               data-dark="background/bg-dark.mp4" data-light="background/bg-light.mp4"
+               poster="background/bg-dark.jpg"></video>
+        <div class="bg-flash" data-beat></div>
+        <div class="bg-shade"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-scan"></div>
+    </div>
 
-    <!-- Spider Web Cursor Canvas -->
-    <canvas id="spider-canvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999;"></canvas>
+    <canvas id="spider-canvas" aria-hidden="true"></canvas>
 
-    <div id="cinemaIntro">
-        <div class="intro-content glass-effect">
-            <img src="img/avata.jpg" alt="Logo" class="logo-tidudev pulse-anim">
-            <h1 class="studio-name">Tuấn Anh <br><span style="font-size: 0.6em; color: var(--accent);">Таник</span></h1>
-            <p class="tagline">Information Security Engineer</p>
+    <!-- Intro / enter gate (the click also unlocks audio) -->
+    <div id="intro" role="dialog" aria-label="Intro">
+        <video class="intro-video" src="background/intro.mp4" poster="background/intro.jpg" muted loop playsinline autoplay preload="auto"></video>
+        <div class="intro-shade"></div>
+        <div class="intro-content">
+            <div class="avatar-ring intro-avatar"><img src="img/avata.jpg" alt="ReiKage avatar"></div>
+            <h1 class="glitch" data-text="ReiKage">ReiKage</h1>
+            <p class="intro-sub mono">Phạm Tuấn Anh · Таник</p>
+            <p class="intro-tag mono"><span class="prompt">&gt;</span> <span data-i18n="introTag">Security Researcher · Founder @ ACE Cyber Security</span></p>
+            <button id="enterBtn" class="enter-btn mono" type="button">
+                <i class="fa-solid fa-power-off"></i> <span data-i18n="enter">Nhấn để vào</span>
+            </button>
+            <p class="intro-hint mono"><i class="fa-solid fa-headphones"></i> <span data-i18n="introHint">có nhạc nền · bật loa lên nhé</span></p>
         </div>
     </div>
-    
-    <div class="top-controls">
-        <button class="toggle-lang glass-effect" id="langToggle" aria-label="Language Toggle" style="padding: 5px;">
-            <img src="https://flagcdn.com/w40/vn.png" width="30" alt="VI" style="border-radius: 5px;">
+
+    <!-- Floating nav -->
+    <nav class="dock glass" id="dock" aria-label="Sections">
+        <a href="#top" class="dock-brand mono" aria-label="Top"><span class="brand-mark">RK</span></a>
+        <a href="#about" data-nav="about"><i class="fa-solid fa-user"></i><span data-i18n="navAbout">Giới thiệu</span></a>
+        <a href="#research" data-nav="research"><i class="fa-solid fa-flask"></i><span data-i18n="navResearch">Nghiên cứu</span></a>
+        <a href="#projects" data-nav="projects"><i class="fa-solid fa-cube"></i><span data-i18n="navProjects">Dự án</span></a>
+        <a href="#contact" data-nav="contact"><i class="fa-solid fa-paper-plane"></i><span data-i18n="navContact">Liên hệ</span></a>
+        <span class="dock-sep"></span>
+        <button class="dock-btn" id="langToggle" type="button" aria-label="Language">
+            <img src="https://flagcdn.com/w40/vn.png" width="22" height="15" alt="VI">
         </button>
-        <button class="toggle-theme glass-effect" id="themeToggle" aria-label="Light / Dark">
-            <i class="fa-solid fa-moon"></i>
+        <button class="dock-btn" id="themeToggle" type="button" aria-label="Light / Dark">
+            <i class="fa-solid fa-sun"></i>
         </button>
-    </div>
-    
-    <main class="bento-container" id="bento-container" style="display: none;">
-        <!-- Header Bento (Avatar & Name) -->
-        <div class="bento-item bento-header glass-effect">
-            <div class="image-tidudev">
-                <img src="img/avata.jpg" alt="Avatar" class="profile-tidudev">
-            </div>
-            <div class="info">
-                <h1 id="userName">Tuấn Anh
-                    <svg viewBox="0 0 12 13" width="20" height="20" fill="currentColor" title="Tài khoản đã xác minh" class="xfx01vb x1lliihq x1tzjh5l x1k90msu x2h7rmj x1qfuztq verified-badge" style="--color: var(--accent); margin-left: 5px;">
-                        <title>Tích VIP</title>
-                        <g fill-rule="evenodd" transform="translate(-98 -917)">
-                            <path d="m106.853 922.354-3.5 3.5a.499.499 0 0 1-.706 0l-1.5-1.5a.5.5 0 1 1 .706-.708l1.147 1.147 3.147-3.147a.5.5 0 1 1 .706.708m3.078 2.295-.589-1.149.588-1.15a.633.633 0 0 0-.219-.82l-1.085-.7-.065-1.287a.627.627 0 0 0-.6-.603l-1.29-.066-.703-1.087a.636.636 0 0 0-.82-.217l-1.148.588-1.15-.588a.631.631 0 0 0-.82.22l-.701 1.085-1.289.065a.626.626 0 0 0-.6.6l-.066 1.29-1.088.702a.634.634 0 0 0-.216.82l.588 1.149-.588 1.15a.632.632 0 0 0 .219.819l1.085.701.065 1.286c.014.33.274.59.6.604l1.29.065.703 1.088c.177.27.53.362.82.216l1.148-.588 1.15.589a.629.629 0 0 0 .82-.22l.701-1.085 1.286-.064a.627.627 0 0 0 .604-.601l.065-1.29 1.088-.703a.633.633 0 0 0 .216-.819"></path>
-                        </g>
-                    </svg>
+    </nav>
+
+    <main class="bento" id="top">
+        <!-- Header -->
+        <section class="card card-header reveal">
+            <div class="avatar-ring" data-beat><img src="img/avata.jpg" alt="Avatar Phạm Tuấn Anh"></div>
+            <div class="hero">
+                <div class="status-pill mono"><span class="dot"></span><span id="statusText">Đang nghiên cứu</span></div>
+                <h1 class="hero-name">
+                    <span class="glitch" data-text="Phạm Tuấn Anh" id="heroName">Phạm Tuấn Anh</span>
+                    <svg class="verified" viewBox="0 0 24 24" width="26" height="26" aria-label="Verified"><path fill="currentColor" d="M22.5 12.5c0-1.58-.88-2.95-2.18-3.65.15-.44.23-.91.23-1.4 0-2.21-1.71-3.99-3.82-3.99-.47 0-.92.08-1.33.24C14.79 2.38 13.49 1.5 12 1.5s-2.79.88-3.4 2.2c-.41-.16-.86-.24-1.33-.24-2.11 0-3.82 1.78-3.82 3.99 0 .49.08.96.22 1.4-1.3.7-2.17 2.07-2.17 3.65 0 1.5.78 2.8 1.94 3.53-.02.17-.03.34-.03.52 0 2.21 1.71 4 3.82 4 .47 0 .92-.09 1.33-.25.61 1.32 1.91 2.2 3.4 2.2s2.79-.88 3.4-2.2c.41.16.86.25 1.33.25 2.11 0 3.82-1.79 3.82-4 0-.18-.01-.35-.03-.52 1.16-.73 1.94-2.03 1.94-3.53zm-6.53-3.85l-4.95 7.05a.75.75 0 0 1-1.15.1l-2.86-2.86a.75.75 0 1 1 1.06-1.06l2.23 2.23 4.44-6.33a.75.75 0 1 1 1.23.87z"/></svg>
                 </h1>
-                <p id="userTitle" class="bento-title">Loading...</p>
-                <div class="info-time">
-                    <i class="fa-solid fa-clock"></i> <span id="currentTime">--:--:--</span>
+                <p class="hero-alias mono">@reikageisme <span class="sep">//</span> ReiKage <span class="sep">//</span> Таник</p>
+                <p class="hero-role mono"><span class="prompt">$</span> <span id="typedRole"></span><span class="caret"></span></p>
+                <div class="hero-badges" id="heroBadges"></div>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" id="ctaMail" href="#contact"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="ctaContact">Liên hệ hợp tác</span></a>
+                    <a class="btn" href="#research"><i class="fa-solid fa-flask"></i> <span data-i18n="ctaResearch">Xem nghiên cứu</span></a>
+                    <a class="btn btn-icon" href="https://github.com/reikageisme" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+                <div class="hero-meta mono">
+                    <span><i class="fa-regular fa-clock"></i> <span id="currentTime">--:--:--</span></span>
+                    <span><i class="fa-solid fa-location-dot"></i> <span id="heroLocation">TP. Hồ Chí Minh</span></span>
                 </div>
             </div>
-        </div>
-
-        <!-- About Bento -->
-        <section id="about" class="bento-item bento-about glass-effect">
-            <h2><i class="fa-solid fa-user-astronaut"></i> About Me</h2>
-            <p id="aboutContent">Loading...</p>
         </section>
 
-        <!-- Socials Bento -->
-        <section id="socials" class="bento-item bento-socials glass-effect">
-            <h2><i class="fa-solid fa-hashtag"></i> Connect</h2>
+        <!-- Tech marquee -->
+        <section class="card span-4 marquee reveal" aria-label="Tech stack">
+            <div class="marquee-track mono" id="marqueeTrack"></div>
+        </section>
+
+        <section id="about" class="card span-2 row-2 reveal">
+            <h2><span class="idx mono">01</span><i class="fa-solid fa-user-astronaut"></i> <span data-i18n="about">Về tôi</span></h2>
+            <p id="aboutContent" class="about-text"></p>
+            <div id="aboutStats" class="stats"></div>
+        </section>
+
+        <section id="socials" class="card span-2 reveal">
+            <h2><span class="idx mono">02</span><i class="fa-solid fa-hashtag"></i> <span data-i18n="socials">Kết nối</span></h2>
             <div id="socialsContent" class="socials-grid"></div>
         </section>
 
-        <!-- Contact Bento -->
-        <section id="contact" class="bento-item bento-contact glass-effect">
-            <h2><i class="fa-solid fa-envelope"></i> Contact</h2>
-            <ul id="contactContent" class="bento-list"></ul>
+        <section id="journey" class="card span-2 reveal">
+            <h2><span class="idx mono">03</span><i class="fa-solid fa-route"></i> <span data-i18n="journey">Hành trình</span></h2>
+            <ol id="journeyContent" class="timeline"></ol>
         </section>
 
-        <!-- Skills Bento -->
-        <section id="skills" class="bento-item bento-skills glass-effect">
-            <h2><i class="fa-solid fa-code"></i> Skills</h2>
-            <ul id="skillsContent" class="bento-list"></ul>
+        <section id="research" class="card span-4 reveal">
+            <h2><span class="idx mono">04</span><i class="fa-solid fa-flask"></i> <span data-i18n="research">Nghiên cứu</span></h2>
+            <p class="section-lead" data-i18n="researchLead">Trọng tâm: bảo mật AI — làm sao để mô hình thị giác và mô hình ngôn ngữ bị tấn công, và cách phòng thủ chúng.</p>
+            <div id="researchContent" class="research-grid"></div>
         </section>
 
-        <!-- Experience Bento -->
-        <section id="experience" class="bento-item bento-experience glass-effect">
-            <h2><i class="fa-solid fa-briefcase"></i> Experience</h2>
-            <ul id="experienceContent" class="bento-list"></ul>
+        <section id="projects" class="card span-4 reveal">
+            <h2><span class="idx mono">05</span><i class="fa-solid fa-cube"></i> <span data-i18n="projects">Dự án</span></h2>
+            <div id="projectsContent" class="projects-grid"></div>
         </section>
 
-        <!-- Projects Bento -->
-        <section id="projects" class="bento-item bento-projects glass-effect">
-            <h2><i class="fa-solid fa-code-branch"></i> Projects</h2>
-            <ul id="projectsContent" class="bento-list"></ul>
+        <section id="skills" class="card span-2 reveal">
+            <h2><span class="idx mono">06</span><i class="fa-solid fa-code"></i> <span data-i18n="skills">Kỹ năng</span></h2>
+            <div id="skillsContent" class="skills"></div>
         </section>
 
-        <!-- Certifications Bento -->
-        <section id="certifications" class="bento-item bento-certs glass-effect">
-            <h2><i class="fa-solid fa-certificate"></i> <span class="i18n-header">Certifications & Write-ups</span></h2>
-            <ul id="certsContent" class="bento-list">
-            </ul>
+        <section id="certs" class="card span-2 reveal">
+            <h2><span class="idx mono">07</span><i class="fa-solid fa-certificate"></i> <span data-i18n="certs">Chứng chỉ</span></h2>
+            <div id="certsContent"></div>
+            <h3 class="sub-h mono"><i class="fa-solid fa-flag-checkered"></i> <span data-i18n="ctf">CTF (cùng team 6h4T 9pT pR0)</span></h3>
+            <ul id="ctfContent" class="ctf-list"></ul>
         </section>
 
-        <!-- Terminal Bento -->
-        <section id="terminal-bento" class="bento-item bento-terminal glass-effect" style="grid-column: span 4; background-color: rgba(5, 5, 5, 0.95); font-family: 'Space Mono', monospace; border: 1px solid rgba(0, 255, 0, 0.2);">
-            <div style="display: flex; gap: 8px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
-                <div style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56;"></div>
-                <div style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e;"></div>
-                <div style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f;"></div>
-                <div style="margin-left: auto; font-size: 0.8rem; color: #888;">root@tuananh:~</div>
-            </div>
-            <div id="terminal-content" style="color: #0f0; text-align: left; font-size: 0.95rem; min-height: 160px; line-height: 1.5;">
-                <!-- Typewriter will write here -->
-            </div>
+        <section id="contact" class="card span-2 reveal">
+            <h2><span class="idx mono">08</span><i class="fa-solid fa-envelope"></i> <span data-i18n="contact">Liên hệ</span></h2>
+            <ul id="contactContent" class="kv-list"></ul>
         </section>
 
-        <!-- Payment Bento -->
-        <section id="payment" class="bento-item bento-payment glass-effect">
-            <h2><i class="fa-solid fa-wallet"></i> Donate</h2>
+        <section id="donate" class="card span-2 reveal">
+            <h2><span class="idx mono">09</span><i class="fa-solid fa-mug-hot"></i> <span data-i18n="donate">Mời mình ly cà phê</span></h2>
             <div id="paymentContent" class="payment-grid"></div>
         </section>
 
+        <section id="terminal" class="card span-4 terminal reveal">
+            <div class="term-bar">
+                <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+                <span class="term-title mono">reikage@tanh.online: ~</span>
+            </div>
+            <div class="term-body mono" id="termBody">
+                <div id="termOut"></div>
+                <form id="termForm" class="term-line" autocomplete="off">
+                    <label for="termInput" class="term-prompt">reikage@tanh:~$</label>
+                    <input id="termInput" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal">
+                </form>
+            </div>
+        </section>
     </main>
-    
-    <footer style="text-align:center; font-size:0.9rem; color: rgba(255,255,255,0.7); margin: 40px 0; z-index: 10; position: relative;">
-        2026 Developed by <a href="https://github.com/reikageisme" style="color:var(--accent); text-decoration:none; font-weight: bold;"> <i class="fa-solid fa-heart" style="color:red;"></i> Tuấn Anh. </a>
+
+    <footer class="site-footer mono">
+        <span>© 2026 <a href="https://github.com/reikageisme" target="_blank" rel="noopener">ReiKage</a></span>
+        <span class="sep">//</span>
+        <a href="https://acecyber.id.vn" target="_blank" rel="noopener">ACE Cyber Security</a>
+        <span class="sep">//</span>
+        <span data-i18n="footer">tự host trên homelab Proxmox</span> <i class="fa-solid fa-server"></i>
     </footer>
-    
-    <button id="backToTop" aria-label="Back to Top" class="glass-effect">
-        <span id="scrollPercent">0%</span>
+
+    <!-- Music player -->
+    <div id="player" class="player glass" data-beat aria-label="Music player">
+        <button id="playBtn" class="pl-btn play" type="button" aria-label="Play / Pause"><i class="fa-solid fa-play"></i></button>
+        <div class="pl-info">
+            <div class="pl-title mono" id="trackTitle">Shibuya Drift</div>
+            <canvas id="viz" width="140" height="22" aria-hidden="true"></canvas>
+        </div>
+        <button id="nextBtn" class="pl-btn" type="button" aria-label="Next track"><i class="fa-solid fa-forward-step"></i></button>
+        <input id="volume" class="pl-vol" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="Volume">
+    </div>
+
+    <button id="backToTop" class="glass" type="button" aria-label="Back to top">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><circle class="track" cx="18" cy="18" r="16"/><circle id="progressRing" class="bar" cx="18" cy="18" r="16"/></svg>
         <i class="fa-solid fa-arrow-up"></i>
     </button>
-    
-    <!-- Security Protections -->
-    <script disable-devtool-auto src="https://cdn.jsdelivr.net/npm/disable-devtool@latest" disable-devtool-config='{"md5":"08a67a6123900e64856933e625bbaa4c","checkInterval":300,"clearIntervalWhenDevOpen":false,"disableSelect":true,"disableCopy":true,"disableMenu":true,"disableShortcuts":true,"disableDevtools":true}'></script>
-    <script src="security.js?v=2"></script>
 
-    <script src="app-core.js?v=4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simple-notify@1.0.4/dist/simple-notify.min.js"></script>
+    <script src="security.js?v=3"></script>
+    <script src="music.js?v=2"></script>
+    <script src="app-core.js?v=6"></script>
 </body>
 </html>

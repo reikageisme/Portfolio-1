@@ -1,578 +1,634 @@
-const currentLang = localStorage.getItem('lang') || 'vi';
+/* =========================================================
+   ReiKage portfolio — app core
+   ========================================================= */
+(function () {
+  'use strict';
 
-const i18n = {
-    'vi': {
-        'about': '<i class="fa-solid fa-user-astronaut"></i> Về tôi',
-        'socials': '<i class="fa-solid fa-hashtag"></i> Mạng xã hội',
-        'contact': '<i class="fa-solid fa-envelope"></i> Liên hệ',
-        'skills': '<i class="fa-solid fa-code"></i> Kỹ năng',
-        'experience': '<i class="fa-solid fa-briefcase"></i> Kinh nghiệm',
-        'projects': '<i class="fa-solid fa-code-branch"></i> Dự án tiêu biểu',
-        'certs': '<i class="fa-solid fa-certificate"></i> Chứng chỉ & Thành tích',
-        'payment': '<i class="fa-solid fa-wallet"></i> Donate'
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let lang = store.get('lang') === 'en' ? 'en' : 'vi';
+  let data = null;
+  const L = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? (v[lang] ?? v.vi ?? '') : v);
+
+  const UI = {
+    vi: {
+      about: 'Về tôi', socials: 'Kết nối', contact: 'Liên hệ', skills: 'Kỹ năng', journey: 'Hành trình',
+      research: 'Nghiên cứu', researchLead: 'Trọng tâm: bảo mật AI — mô hình thị giác và mô hình ngôn ngữ bị tấn công như thế nào, và phòng thủ ra sao.',
+      projects: 'Dự án', ctf: 'CTF (cùng team 6h4T 9pT pR0)', certs: 'Chứng chỉ & thành tích', donate: 'Mời mình ly cà phê',
+      navAbout: 'Giới thiệu', navResearch: 'Nghiên cứu', navProjects: 'Dự án', navContact: 'Liên hệ',
+      ctaContact: 'Liên hệ hợp tác', ctaResearch: 'Xem nghiên cứu',
+      enter: 'Nhấn để vào', introHint: 'có nhạc nền · bật loa lên nhé', introTag: 'Security Researcher · Founder @ ACE Cyber Security',
+      footer: 'tự host trên homelab Proxmox', email: 'Email', phone: 'Điện thoại', location: 'Vị trí', school: 'Trường',
+      copied: 'Đã copy', copy: 'Copy', readPaper: 'Mã nguồn & dữ liệu →', visit: 'Truy cập',
+      verify: 'Xem chứng chỉ', holder: 'Chủ tài khoản', loadErr: 'Không tải được dữ liệu hồ sơ.'
     },
-    'en': {
-        'about': '<i class="fa-solid fa-user-astronaut"></i> About Me',
-        'socials': '<i class="fa-solid fa-hashtag"></i> Connect',
-        'contact': '<i class="fa-solid fa-envelope"></i> Contact',
-        'skills': '<i class="fa-solid fa-code"></i> Skills',
-        'experience': '<i class="fa-solid fa-briefcase"></i> Experience',
-        'projects': '<i class="fa-solid fa-code-branch"></i> Projects',
-        'certs': '<i class="fa-solid fa-certificate"></i> Certifications & Write-ups',
-        'payment': '<i class="fa-solid fa-wallet"></i> Donate'
+    en: {
+      about: 'About me', socials: 'Connect', contact: 'Contact', skills: 'Skills', journey: 'Journey',
+      research: 'Research', researchLead: 'Focus: AI security — how vision and language models get attacked, and how to defend them.',
+      projects: 'Projects', ctf: 'CTF (with team 6h4T 9pT pR0)', certs: 'Certifications & awards', donate: 'Buy me a coffee',
+      navAbout: 'About', navResearch: 'Research', navProjects: 'Projects', navContact: 'Contact',
+      ctaContact: 'Work with me', ctaResearch: 'See research',
+      enter: 'Click to enter', introHint: 'background music · turn your sound on', introTag: 'Security Researcher · Founder @ ACE Cyber Security',
+      footer: 'self-hosted on a Proxmox homelab', email: 'Email', phone: 'Phone', location: 'Location', school: 'School',
+      copied: 'Copied', copy: 'Copy', readPaper: 'Code & data →', visit: 'Visit',
+      verify: 'View certificate', holder: 'Account holder', loadErr: 'Could not load profile data.'
     }
-};
+  };
+  const t = (k) => UI[lang][k] || k;
 
-// Data dictionary to translate backend strings to English
-const dataDict = {
-    'vi': {},
-    'en': {
-        'Kỹ sư An toàn thông tin': 'Information Security Engineer',
-        'Xin chào! Tôi là Tuấn Anh - Một lập trình viên và kỹ sư an toàn thông tin đam mê công nghệ. Tôi luôn nỗ lực học hỏi mỗi ngày để khám phá những kiến thức mới, tối ưu hóa hệ thống và mang lại những giải pháp phần mềm toàn diện, bảo mật nhất.': 'Hello! I am Tuan Anh - A developer and information security engineer passionate about technology. I constantly strive to learn every day to discover new knowledge, optimize systems, and deliver the most comprehensive and secure software solutions.',
-        'Xin chào, tôi là Kỹ sư An toàn thông tin đam mê tìm hiểu về bảo mật và hệ thống.': 'Hello, I am an Information Security Engineer passionate about security and systems.',
-        'Xin chào, tôi là Kỹ sư An toàn thông tin.': 'Hello, I am an Information Security Engineer.',
-        'Việt Nam': 'Vietnam',
-        'Lập trình & Phát triển': 'Programming & Development',
-        'Framework & Thư viện': 'Frameworks & Libraries',
-        'Cơ sở dữ liệu': 'Databases',
-        'An toàn thông tin': 'Information Security',
-        'Bảo mật ứng dụng Web, Phân tích mã nguồn': 'Web Application Security, Source Code Analysis',
-        'Kiểm thử & Khác': 'Testing & Others',
-        'Phân tích & Thiết kế hệ thống, RESTful APIs': 'System Analysis & Design, RESTful APIs',
-        'Kỹ sư Bảo mật': 'Security Engineer',
-        '2023 - Hiện tại': '2023 - Present',
-        'Đánh giá an toàn thông tin, bảo mật hệ thống.': 'Information security assessment and system protection.',
-        'Cảm ơn bạn đã ủng hộ!': 'Thank you for your support!',
-        'Chuyển khoản kèm lời nhắn nhé!': 'Please include a transfer message!',
-        'Chuyển khoản nhé': 'Please include a transfer message!',
-        'Hiện tại': 'Present',
-        'Tập trung vào an toàn thông tin, bảo mật web, và phát triển các hệ thống an toàn.': 'Focusing on information security, web security, and developing secure systems.',
-        'Trước đây': 'Previously',
-        'Phát triển web app với Python (Flask/Django) và React.js.': 'Developing web apps with Python (Flask/Django) and React.js.'
-    }
-};
+  // ================================================================ boot
+  document.addEventListener('DOMContentLoaded', async () => {
+    applyStaticText();
+    initBackground();
+    initIntro();
+    initThemeToggle();
+    initLangToggle();
+    initClock();
+    initCursor();
+    initSpotlight();
+    initBackToTop();
+    initCopy();
 
-function translate(text, lang) {
-    if (!text) return text;
-    if (lang === 'en' && dataDict['en'][text]) {
-        return dataDict['en'][text];
-    }
-    return text;
-}
-
-document.addEventListener('DOMContentLoaded', async () => {
-    // Apply initial language headers
-    applyLanguage(currentLang);
-    initCustomCursor();
-    initTerminal();
-
-    let profileData = null;
-
-    // 1. Fetch Profile Data from Backend
     try {
-        const response = await fetch('/api/profile');
-        if (!response.ok) throw new Error("Failed to fetch profile");
-        profileData = await response.json();
+      const r = await fetch('/api/profile', { headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      data = await r.json();
     } catch (err) {
-        console.error("Error loading profile data, using fallback:", err);
-        profileData = {
-            title: "Kỹ sư An toàn thông tin",
-            about: "Xin chào, tôi là Kỹ sư An toàn thông tin đam mê tìm hiểu về bảo mật và hệ thống.",
-            socials: [
-                { name: "Facebook", url: "https://www.facebook.com/tuanh.467/", iconClass: "fa-brands fa-facebook" },
-                { name: "Github", url: "https://github.com/reikageisme", iconClass: "fa-brands fa-github" }
-            ],
-            contact: {
-                email: "ptuananh7787@gmail.com",
-                phone: "0399737867",
-                address: "Việt Nam"
-            },
-            skills: [
-                "Lập trình & Phát triển: Python, JavaScript, HTML, CSS",
-                "Framework & Thư viện: Flask, React.js, TailwindCSS, Bootstrap",
-                "Cơ sở dữ liệu: SQLite, PostgreSQL, SQLAlchemy ORM",
-                "An toàn thông tin: Bảo mật ứng dụng Web, Phân tích mã nguồn",
-                "Kiểm thử & Khác: Git, GitHub, Phân tích & Thiết kế hệ thống, RESTful APIs"
-            ],
-            experience: [
-                { job: "Kỹ sư Bảo mật", period: "2023 - Hiện tại", description: "Đánh giá an toàn thông tin, bảo mật hệ thống." }
-            ],
-            payment: [
-                { bankName: "PayPal", accountName: "Phạm Tuấn Anh", accountNumber: "ptuananh7787@gmail.com", addInfo: "Cảm ơn bạn đã ủng hộ!", qrCode: "" },
-                { bankName: "Momo", accountName: "Phạm Tuấn Anh", accountNumber: "0399737867", addInfo: "Chuyển khoản kèm lời nhắn nhé!", qrCode: "" }
-            ]
-        };
+      console.error('Profile load failed:', err);
+      toast(t('loadErr'), 'error');
+      data = null;
     }
-    
-    // Save to window for re-rendering on lang toggle
-    window.currentProfileData = profileData;
+    renderAll();
+    initDock();
+    initReveal();
+    initTyped();
+    initTerminal();
+  });
 
-    // Render Data to Bento Box
-    renderAllData(profileData, currentLang);
-
-    // Show bento container after load
-    document.getElementById('bento-container').style.display = 'grid';
-
-    // 4. Init Utilities
-    initUtilities();
-});
-
-function renderAllData(data, lang) {
-    if(!data) return;
-    renderProfile(data, lang);
-    renderAbout(data.about, lang);
-    renderSocials(data.socials, lang);
-    renderContact(data.contact, lang);
-    renderSkills(data.skills, lang);
-    renderExperience(data.experience, lang);
-    renderProjects(data.projects, lang);
-    renderCerts(data.achievements, lang);
-    renderPayment(data.payment, lang);
-}
-
-// ========================
-// RENDER FUNCTIONS
-// ========================
-
-function applyLanguage(lang) {
-    let dict = i18n[lang];
-    if (!dict) {
-        lang = 'vi';
-        dict = i18n['vi'];
-        localStorage.setItem('lang', 'vi');
+  // ============================================================ rendering
+  function applyStaticText() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    const flag = $('#langToggle img');
+    if (flag) {
+      flag.src = lang === 'en' ? 'https://flagcdn.com/w40/gb.png' : 'https://flagcdn.com/w40/vn.png';
+      flag.alt = lang === 'en' ? 'EN' : 'VI';
     }
-    
-    if(document.querySelector('#about h2')) document.querySelector('#about h2').innerHTML = dict['about'];
-    if(document.querySelector('#socials h2')) document.querySelector('#socials h2').innerHTML = dict['socials'];
-    if(document.querySelector('#contact h2')) document.querySelector('#contact h2').innerHTML = dict['contact'];
-    if(document.querySelector('#skills h2')) document.querySelector('#skills h2').innerHTML = dict['skills'];
-    if(document.querySelector('#experience h2')) document.querySelector('#experience h2').innerHTML = dict['experience'];
-    if(document.querySelector('#projects h2')) document.querySelector('#projects h2').innerHTML = dict['projects'];
-    if(document.querySelector('#certifications h2')) document.querySelector('#certifications h2').innerHTML = dict['certs'];
-    if(document.querySelector('#payment h2')) document.querySelector('#payment h2').innerHTML = dict['payment'];
-    
-    const langBtn = document.getElementById('langToggle');
-    if(langBtn) {
-        langBtn.innerHTML = lang === 'en' ? '<img src="https://flagcdn.com/w40/gb.png" width="30" alt="EN" style="border-radius: 5px;">' : '<img src="https://flagcdn.com/w40/vn.png" width="30" alt="VI" style="border-radius: 5px;">';
-    }
-}
+  }
 
-function renderProfile(data, lang) {
-    const titleEl = document.getElementById('userTitle');
-    if(titleEl && data.title) {
-        titleEl.innerHTML = translate(data.title, lang);
-    }
-}
+  function renderAll() {
+    if (!data) return;
+    $('#statusText').textContent = L(data.status);
+    $('#heroLocation').textContent = L(data.contact.location);
+    $('#aboutContent').textContent = L(data.about);
 
-function renderAbout(aboutText, lang) {
-    const el = document.getElementById('aboutContent');
-    if(el) el.innerHTML = translate(aboutText, lang);
-}
+    $('#aboutStats').innerHTML = (data.stats || [])
+      .map((s) => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(L(s.label))}</span></div>`).join('');
 
-function renderSocials(socials, lang) {
-    const el = document.getElementById('socialsContent');
-    if(!el) return;
-    
-    if(!socials || socials.length === 0) {
-        el.innerHTML = "<p>No socials found.</p>";
-        return;
-    }
-
-    el.innerHTML = socials.map(s => `
-        <a href="${s.url}" target="_blank">
-            <i class="${s.iconClass}"></i>
-            <span>${translate(s.name, lang)}</span>
-        </a>
-    `).join('');
-}
-
-function renderContact(contact, lang) {
-    const el = document.getElementById('contactContent');
-    if(!el || !contact) return;
-    
-    let addr = translate(contact.address, lang);
-    el.innerHTML = `
-        <li><strong>Email:</strong> ${contact.email}</li>
-        <li><strong>Phone:</strong> ${contact.phone}</li>
-        <li><strong>Location:</strong> ${addr}</li>
-    `;
-}
-
-function renderSkills(skills, lang) {
-    const el = document.getElementById('skillsContent');
-    if(!el || !skills) return;
-
-    el.innerHTML = skills.map(s => {
-        let text = "";
-        if (typeof s === 'string') {
-            text = translate(s, lang);
-        } else {
-            text = lang === 'en' ? s.name_en : s.name;
-        }
-        
-        if (!text) return '';
-        const parts = text.split(':');
-        if(parts.length > 1) {
-            let cat = parts[0].trim();
-            let desc = parts.slice(1).join(':').trim();
-            return `<li><strong>${cat}</strong>: ${desc}</li>`;
-        }
-        return `<li>${text}</li>`;
+    $('#heroBadges').innerHTML = (data.badges || []).map((b, i) => {
+      const inner = `<i class="${esc(b.icon)}"></i>${esc(L(b.label))}`;
+      const cls = 'badge' + (i === 0 ? ' founder' : '');
+      return b.url ? `<a class="${cls}" href="${esc(b.url)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="${cls}">${inner}</span>`;
     }).join('');
-}
+    $('#ctaMail').href = 'mailto:' + data.contact.email;
 
-function renderExperience(exp, lang) {
-    const el = document.getElementById('experienceContent');
-    if(!el || !exp) return;
+    const stack = (data.stack || []).map((s) => `<span>${esc(s)}</span>`).join('');
+    $('#marqueeTrack').innerHTML = stack + stack; // doubled for a seamless loop
 
-    el.innerHTML = exp.map(e => {
-        let job = e.job;
-        let period = e.period;
-        let desc = e.description;
-        if (lang === 'en') {
-            job = e.job_en || translate(e.job, lang);
-            period = e.period_en || translate(e.period, lang);
-            desc = e.description_en || translate(e.description, lang);
-        } else {
-            job = translate(e.job, lang);
-            period = translate(e.period, lang);
-            desc = translate(e.description, lang);
-        }
-        return `
-        <li>
-            <strong>${job} (${period})</strong>
-            ${desc}
-        </li>
-    `}).join('');
-}
-
-function renderProjects(projects, lang) {
-    const el = document.getElementById('projectsContent');
-    if(!el || !projects) return;
-
-    el.innerHTML = projects.map(p => {
-        const role = lang === 'en' ? p.role_en : p.role;
-        const desc = lang === 'en' ? p.description_en : p.description;
-        return `<li><strong>${p.name}</strong> <span style="font-size:0.85rem;opacity:0.8;">- ${role}</span><br>${desc}</li>`;
-    }).join('');
-}
-
-function renderCerts(achievements, lang) {
-    const el = document.getElementById('certsContent');
-    if (!el || !achievements) return;
-
-    el.innerHTML = achievements.map(a => {
-        return `<li><strong><i class="fa-solid fa-star" style="color: #ffbd2e;"></i> ${a.name}</strong></li>`;
-    }).join('');
-}
-
-function renderPayment(payment, lang) {
-    const el = document.getElementById('paymentContent');
-    if(!el || !payment) return;
-
-    el.innerHTML = payment.map(p => {
-        let iconHtml = '';
-        if(p.bankName.toLowerCase().includes('paypal')) {
-            iconHtml = '<i class="fa-brands fa-paypal" style="color: #00457C; font-size: 2rem; margin-bottom: 10px;"></i>';
-        } else if(p.bankName.toLowerCase().includes('momo')) {
-            iconHtml = '<i class="fa-solid fa-wallet" style="color: #a50064; font-size: 2rem; margin-bottom: 10px;"></i>';
-        } else {
-            iconHtml = '<i class="fa-solid fa-building-columns" style="font-size: 2rem; margin-bottom: 10px;"></i>';
-        }
-
-        return `
-        <div class="payment-card">
-            ${iconHtml}
-            <h3>${p.bankName}</h3>
-            <p><strong>${p.accountName}</strong></p>
-            <p style="user-select: all; font-family: monospace; font-size: 1.1em; background: rgba(0,0,0,0.1); padding: 5px; border-radius: 5px; margin: 10px 0;">${p.accountNumber}</p>
-            <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 5px;">${translate(p.addInfo, lang)}</p>
-            ${p.qrCode ? `<img src="${p.qrCode}" alt="QR Code">` : ''}
+    $('#researchContent').innerHTML = (data.research || []).map((r) => `
+      <article class="paper">
+        <span class="paper-state ${r.state === 'wip' ? 'wip' : ''}">${r.state === 'wip' ? '● ' : '✓ '}${esc(L(r.status))}</span>
+        <h3>${esc(r.title)}</h3>
+        <p class="paper-sub">${esc(L(r.subtitle))}</p>
+        <div class="metrics">${r.metrics.map((m) => `<div class="metric"><b>${esc(m.value)}</b><span>${esc(L(m.label))}</span></div>`).join('')}</div>
+        <p>${esc(L(r.desc))}</p>
+        <div class="paper-foot">
+          <div class="chips">${r.tags.map((tg) => `<span class="chip">${esc(tg)}</span>`).join('')}</div>
+          ${r.url ? `<a class="paper-link" href="${esc(r.url)}" target="_blank" rel="noopener">${t('readPaper')}</a>` : ''}
         </div>
-    `}).join('');
-}
+      </article>`).join('');
 
-// ========================
-// UTILITIES
-// ========================
+    $('#socialsContent').innerHTML = data.socials.map((s) => `
+      <a class="social" href="${esc(s.url)}" target="_blank" rel="noopener">
+        <i class="${esc(s.icon)}"></i>
+        <span><b>${esc(s.name)}</b><small>${esc(s.sub || '')}</small></span>
+      </a>`).join('');
 
-function initCustomCursor() {
-    // Disable on touch devices or small screens to prevent severe lag and save battery
-    if (window.matchMedia("(max-width: 768px)").matches || 
-        (window.matchMedia("(any-hover: none)").matches)) {
-        return;
+    const c = data.contact;
+    $('#contactContent').innerHTML = `
+      <li><i class="fa-solid fa-at"></i><div class="kv-body"><small>${t('email')}</small><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>
+          <button class="copy-btn" type="button" data-copy="${esc(c.email)}" title="${t('copy')}"><i class="fa-regular fa-copy"></i></button></li>
+      <li><i class="fa-solid fa-phone"></i><div class="kv-body"><small>${t('phone')}</small><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></div>
+          <button class="copy-btn" type="button" data-copy="${esc(c.phone)}" title="${t('copy')}"><i class="fa-regular fa-copy"></i></button></li>
+      <li><i class="fa-solid fa-location-dot"></i><div class="kv-body"><small>${t('location')}</small><span class="val">${esc(L(c.location))}</span></div></li>
+      <li><i class="fa-solid fa-building-columns"></i><div class="kv-body"><small>${t('school')}</small><span class="val">${esc(L(c.school))}</span></div></li>`;
+
+    $('#skillsContent').innerHTML = data.skills.map((g) => `
+      <div class="skill-group">
+        <h3><i class="${esc(g.icon)}"></i>${esc(L(g.group))}</h3>
+        <div class="chips">${g.items.map((i) => `<span class="chip">${esc(i)}</span>`).join('')}</div>
+      </div>`).join('');
+
+    $('#journeyContent').innerHTML = data.journey.map((j) => `
+      <li>
+        <div class="t-head"><b>${esc(L(j.title))} <span class="t-org">@ ${esc(j.org)}</span></b><span class="t-period">${esc(L(j.period))}</span></div>
+        <p>${esc(L(j.desc))}</p>
+      </li>`).join('');
+
+    $('#projectsContent').innerHTML = data.projects.map((p) => {
+      const links = [];
+      if (p.url) {
+        const isGit = /github\.com/.test(p.url);
+        links.push(`<a href="${esc(p.url)}" target="_blank" rel="noopener"><i class="${isGit ? 'fa-brands fa-github' : 'fa-solid fa-arrow-up-right-from-square'}"></i>${isGit ? 'Code' : esc(p.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>`);
+      }
+      if (p.extra) links.push(`<a href="${esc(p.extra.url)}" target="_blank" rel="noopener">${esc(p.extra.label)}</a>`);
+      const points = p.points ? `<ul class="points">${L(p.points).map((x) => `<li><i class="fa-solid fa-check"></i>${esc(x)}</li>`).join('')}</ul>` : '';
+      return `
+      <article class="project${p.featured ? ' featured' : ''}">
+        <div class="project-head">
+          <div><span class="project-role">${esc(L(p.role) || '')}</span><h3><i class="fa-solid ${p.featured ? 'fa-rocket' : 'fa-terminal'}"></i>${esc(p.name)}</h3></div>
+          <div class="project-links">${links.join('')}</div>
+        </div>
+        <p>${esc(L(p.desc))}</p>
+        ${points}
+        ${p.modules ? `<div class="modules"><span class="modules-label mono">Aegis SOC · modules</span><div class="module-grid">${p.modules.map((m) => `<span class="mono">${esc(m)}</span>`).join('')}</div></div>` : ''}
+        <div class="chips">${p.tags.map((tg) => `<span class="chip">${esc(tg)}</span>`).join('')}</div>
+      </article>`;
+    }).join('');
+
+    $('#ctfContent').innerHTML = data.ctf.map((e) => `
+      <li class="${e.podium ? 'podium' : ''}">
+        <span class="rank">${e.podium ? '<i class="fa-solid fa-trophy"></i> ' : ''}${esc(e.rank)}</span>
+        <span class="ev">${esc(e.event)}</span>
+        <span class="pts">${esc(e.score)}</span>
+      </li>`).join('');
+
+    $('#certsContent').innerHTML = data.certs.map((c2) => `
+      <a class="cert" href="${esc(c2.url)}" target="_blank" rel="noopener" title="${t('verify')}">
+        <div class="cert-badge">${c2.badge ? `<img src="${esc(c2.badge)}" alt="${esc(c2.short)} badge" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'fa-solid fa-shield-halved'}))">` : '<i class="fa-solid fa-shield-halved"></i>'}</div>
+        <div>
+          <span class="cert-short">${esc(c2.short)}</span>
+          <b>${esc(c2.name)}</b>
+          <span class="issuer"><i class="fa-solid fa-building-shield"></i> ${esc(c2.issuer)}</span>
+          <small>${esc(L(c2.desc))}</small>
+        </div>
+      </a>`).join('');
+
+    $('#paymentContent').innerHTML = data.payment.map((p) => `
+      <div class="pay">
+        <i class="${esc(p.icon)}"></i>
+        <div class="pay-body"><b>${esc(p.name)}</b><small>${t('holder')}: ${esc(p.holder)}</small><code>${esc(p.account)}</code></div>
+        <button class="copy-btn" type="button" data-copy="${esc(p.account)}" title="${t('copy')}"><i class="fa-regular fa-copy"></i></button>
+      </div>`).join('');
+  }
+
+  // =========================================================== background
+  function initBackground() {
+    const video = $('#bgVideo');
+    if (!video) return;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const setSrc = (theme) => {
+      const src = video.dataset[theme];
+      video.poster = src.replace('.mp4', '.jpg');
+      if (saveData) return; // poster only on data-saver connections
+      video.src = src;
+      const p = video.play();
+      if (p) p.catch(() => {});
+    };
+    setSrc(currentTheme());
+    video.addEventListener('playing', () => video.classList.remove('is-swapping'));
+    window.__swapBackground = (theme) => {
+      video.classList.add('is-swapping');
+      setTimeout(() => { setSrc(theme); if (saveData) video.classList.remove('is-swapping'); }, 350);
+    };
+    // Pause decoding when the tab is hidden
+    document.addEventListener('visibilitychange', () => {
+      if (!video.src) return;
+      if (document.hidden) video.pause(); else video.play().catch(() => {});
+    });
+  }
+
+  function currentTheme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+
+  function initThemeToggle() {
+    const btn = $('#themeToggle');
+    const sync = () => { btn.innerHTML = currentTheme() === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>'; };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      $('meta[name="theme-color"]').setAttribute('content', next === 'dark' ? '#070b14' : '#eef2f8');
+      store.set('theme', next);
+      sync();
+      if (window.__swapBackground) window.__swapBackground(next);
+    });
+  }
+
+  function initLangToggle() {
+    $('#langToggle').addEventListener('click', () => {
+      lang = lang === 'vi' ? 'en' : 'vi';
+      store.set('lang', lang);
+      applyStaticText();
+      renderAll();
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+      restartTyped();
+    });
+  }
+
+  // ================================================================ intro
+  function initIntro() {
+    const intro = $('#intro');
+    const btn = $('#enterBtn');
+    let done = false;
+    const enter = () => {
+      if (done) return;
+      done = true;
+      intro.classList.add('is-leaving');
+      document.body.classList.remove('is-intro');
+      if (window.Music) window.Music.start();
+      setTimeout(() => {
+        const v = intro.querySelector('video');
+        if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+        intro.remove();
+      }, 900);
+    };
+    btn.addEventListener('click', enter);
+    intro.addEventListener('click', (e) => { if (e.target !== btn) enter(); });
+    document.addEventListener('keydown', (e) => { if (!done && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); enter(); } });
+    btn.focus({ preventScroll: true });
+  }
+
+  // =============================================================== typed
+  let typedTimer = 0;
+  function initTyped() { restartTyped(); }
+  function restartTyped() {
+    clearTimeout(typedTimer);
+    const el = $('#typedRole');
+    if (!el || !data) return;
+    const roles = L(data.roles) || [];
+    if (reduceMotion) { el.textContent = roles[0] || ''; return; }
+    let r = 0, i = 0, deleting = false;
+    const tick = () => {
+      const word = roles[r] || '';
+      i += deleting ? -1 : 1;
+      el.textContent = word.slice(0, i);
+      let delay = deleting ? 28 : 55 + Math.random() * 40;
+      if (!deleting && i >= word.length) { deleting = true; delay = 1800; }
+      else if (deleting && i <= 0) { deleting = false; r = (r + 1) % roles.length; delay = 350; }
+      typedTimer = setTimeout(tick, delay);
+    };
+    el.textContent = '';
+    tick();
+  }
+
+  // =============================================================== clock
+  function initClock() {
+    const el = $('#currentTime');
+    const fmt = () => {
+      const now = new Date();
+      const loc = lang === 'en' ? 'en-GB' : 'vi-VN';
+      const time = now.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
+      const date = now.toLocaleDateString(loc, { timeZone: 'Asia/Ho_Chi_Minh' });
+      el.textContent = `${time} · ${date} (GMT+7)`;
+    };
+    fmt();
+    setInterval(fmt, 1000);
+  }
+
+  // ================================================================ dock
+  function initDock() {
+    const links = Array.from(document.querySelectorAll('.dock [data-nav]'));
+    const map = new Map(links.map((a) => [a.dataset.nav, a]));
+    // sections that light up each dock item
+    const owner = { about: 'about', socials: 'about', journey: 'about', research: 'research', projects: 'projects', skills: 'projects', certs: 'projects', contact: 'contact', donate: 'contact', terminal: 'contact' };
+    if (!('IntersectionObserver' in window)) return;
+    const visible = new Map();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => visible.set(en.target.id, en.intersectionRatio));
+      let best = null, bestR = 0;
+      visible.forEach((r, id) => { if (r > bestR) { bestR = r; best = id; } });
+      links.forEach((a) => a.classList.remove('active'));
+      if (best && window.scrollY > 120 && map.get(owner[best])) map.get(owner[best]).classList.add('active');
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1], rootMargin: '-80px 0px -35% 0px' });
+    Object.keys(owner).forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  // ============================================================== reveal
+  function initReveal() {
+    const items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || reduceMotion) { items.forEach((el) => el.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el); });
+  }
+
+  // ===================================================== card spotlight
+  function initSpotlight() {
+    if (window.matchMedia('(hover: none)').matches) return;
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest && e.target.closest('.card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
+  // ======================================================== spider cursor
+  function initCursor() {
+    const canvas = $('#spider-canvas');
+    if (!canvas) return;
+    if (window.matchMedia('(max-width: 768px)').matches || window.matchMedia('(hover: none)').matches) {
+      canvas.remove();
+      return;
     }
+    document.body.classList.add('custom-cursor');
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, dpr = 1, nodes = [];
 
-    const canvas = document.getElementById("spider-canvas");
-    if(!canvas) return;
-    const ctx = canvas.getContext("2d");
-    
-    let width, height;
     function resize() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width;
-        canvas.height = height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.max(24, Math.min(48, Math.round((w * h) / 32000)));
+      while (nodes.length < count) nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.8, vy: (Math.random() - 0.5) * 0.8 });
+      nodes.length = count;
     }
-    window.addEventListener("resize", resize);
+    window.addEventListener('resize', resize);
     resize();
 
-    let mouse = { x: -1000, y: -1000, targetX: -1000, targetY: -1000, isHovering: false };
-    
-    window.addEventListener("mousemove", (e) => {
-        mouse.targetX = e.clientX;
-        mouse.targetY = e.clientY;
-        if(mouse.x === -1000) { mouse.x = mouse.targetX; mouse.y = mouse.targetY; }
+    const m = { x: -1000, y: -1000, tx: -1000, ty: -1000, hover: false, down: false };
+    window.addEventListener('pointermove', (e) => {
+      m.tx = e.clientX; m.ty = e.clientY;
+      if (m.x < -900) { m.x = m.tx; m.y = m.ty; }
+    }, { passive: true });
+    document.addEventListener('pointerover', (e) => {
+      m.hover = !!(e.target.closest && e.target.closest('a, button, input, .project, .social, .cert, .chip'));
     });
-    
-    document.addEventListener("mouseover", (e) => {
-        const target = e.target;
-        if(target.tagName.toLowerCase() === 'a' || target.tagName.toLowerCase() === 'button' || target.closest('.glass-effect')) {
-            mouse.isHovering = true;
-        } else {
-            mouse.isHovering = false;
-        }
+    document.addEventListener('pointerleave', () => { m.tx = m.ty = -1000; m.x = m.y = -1000; });
+    window.addEventListener('pointerdown', () => { m.down = true; });
+    window.addEventListener('pointerup', () => { m.down = false; });
+
+    let running = true;
+    document.addEventListener('visibilitychange', () => {
+      running = !document.hidden;
+      if (running) requestAnimationFrame(frame);
     });
 
-    // Create web nodes
-    const nodes = [];
-    for(let i = 0; i < 40; i++) {
-        nodes.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 1,
-            vy: (Math.random() - 0.5) * 1
-        });
-    }
+    const LINK = 80 * 80;
+    function frame() {
+      if (!running) return;
+      ctx.clearRect(0, 0, w, h);
+      m.x += (m.tx - m.x) * 0.25;
+      m.y += (m.ty - m.y) * 0.25;
+      const reach = m.hover ? 200 : 130, reach2 = reach * reach;
 
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
+      ctx.lineWidth = 1;
+      for (let i = 0; i < nodes.length; i++) {
+        const p = nodes[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
 
-        // Interpolate mouse for smoothness
-        mouse.x += (mouse.targetX - mouse.x) * 0.2;
-        mouse.y += (mouse.targetY - mouse.y) * 0.2;
-
-        // Draw main cursor dot
-        ctx.beginPath();
-        ctx.arc(mouse.x, mouse.y, mouse.isHovering ? 8 : 4, 0, Math.PI * 2);
-        ctx.fillStyle = mouse.isHovering ? "rgba(59, 130, 246, 0.8)" : "#3b82f6";
-        ctx.fill();
-
-        // Draw outline if hovering
-        if(mouse.isHovering) {
-            ctx.beginPath();
-            ctx.arc(mouse.x, mouse.y, 25, 0, Math.PI * 2);
-            ctx.strokeStyle = "rgba(59, 130, 246, 0.3)";
-            ctx.lineWidth = 2;
-            ctx.stroke();
-            ctx.fillStyle = "rgba(59, 130, 246, 0.1)";
-            ctx.fill();
+        const dx = m.x - p.x, dy = m.y - p.y, d2 = dx * dx + dy * dy;
+        if (d2 < reach2) {
+          const a = 1 - Math.sqrt(d2) / reach;
+          ctx.strokeStyle = `rgba(59,130,246,${a * 0.55})`;
+          ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+          p.x += dx * 0.008; p.y += dy * 0.008;
         }
-
-        // Draw and update nodes
-        for(let i = 0; i < nodes.length; i++) {
-            let p = nodes[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            
-            if(p.x < 0 || p.x > width) p.vx *= -1;
-            if(p.y < 0 || p.y > height) p.vy *= -1;
-            
-            // Distance to mouse
-            let dx = mouse.x - p.x;
-            let dy = mouse.y - p.y;
-            let distToMouse = Math.sqrt(dx*dx + dy*dy);
-            
-            // Draw spider web lines to mouse
-            let maxDist = mouse.isHovering ? 200 : 120;
-            if(distToMouse < maxDist) {
-                ctx.beginPath();
-                ctx.moveTo(mouse.x, mouse.y);
-                ctx.lineTo(p.x, p.y);
-                let opacity = 1 - (distToMouse/maxDist);
-                ctx.strokeStyle = `rgba(59, 130, 246, ${opacity * 0.5})`;
-                ctx.lineWidth = 1;
-                ctx.stroke();
-                
-                // Pull slightly towards mouse
-                p.x += dx * 0.01;
-                p.y += dy * 0.01;
-            }
-            
-            // Draw lines between nodes
-            for(let j = i + 1; j < nodes.length; j++) {
-                let p2 = nodes[j];
-                let ndx = p.x - p2.x;
-                let ndy = p.y - p2.y;
-                let ndist = Math.sqrt(ndx*ndx + ndy*ndy);
-                if(ndist < 80) {
-                    ctx.beginPath();
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(p2.x, p2.y);
-                    ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - ndist/80) * 0.2})`;
-                    ctx.stroke();
-                }
-            }
+        for (let j = i + 1; j < nodes.length; j++) {
+          const q = nodes[j], ex = p.x - q.x, ey = p.y - q.y, e2 = ex * ex + ey * ey;
+          if (e2 < LINK) {
+            ctx.strokeStyle = `rgba(148,197,255,${(1 - Math.sqrt(e2) / 80) * 0.22})`;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
         }
-        
-        requestAnimationFrame(animate);
-    }
-    animate();
-}
+      }
 
-function initTerminal() {
-    const el = document.getElementById('terminal-content');
-    if(!el) return;
-
-    const lines = [
-        "root@tuananh:~# nmap -sV -O target.local",
-        "Starting Nmap 7.94 ( https://nmap.org )",
-        "Nmap scan report for target.local (192.168.1.100)",
-        "Host is up (0.012s latency).",
-        "PORT   STATE SERVICE VERSION",
-        "22/tcp open  ssh     OpenSSH 8.9p1 Ubuntu",
-        "80/tcp open  http    Apache httpd 2.4.52",
-        "No exact OS matches for host.",
-        "",
-        "root@tuananh:~# ./exploit.sh",
-        "[*] Bypassing security layers...",
-        "[*] Injecting payload...",
-        "[+] Access granted! root shell opened."
-    ];
-
-    let lineIdx = 0;
-    let charIdx = 0;
-    let html = "";
-
-    function typeLine() {
-        if (lineIdx >= lines.length) {
-            el.innerHTML = html + '<span class="terminal-cursor"></span>';
-
-            setTimeout(() => {
-                // Reset terminal after 10 seconds
-                lineIdx = 0; charIdx = 0; html = "";
-                el.innerHTML = "";
-                typeLine();
-            }, 10000);
-            return;
+      if (m.x > -900) {
+        const r = m.down ? 3 : (m.hover ? 7 : 4);
+        ctx.fillStyle = '#3b82f6';
+        ctx.shadowColor = '#22d3ee'; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(m.x, m.y, r, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+        if (m.hover) {
+          ctx.strokeStyle = 'rgba(34,211,238,0.55)'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(m.x, m.y, 22, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = 'rgba(59,130,246,0.08)'; ctx.fill();
         }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
 
-        const currentLine = lines[lineIdx];
-        
-        if (charIdx < currentLine.length) {
-            html += currentLine.charAt(charIdx);
-            el.innerHTML = html + '<span class="terminal-cursor"></span>';
-            charIdx++;
-            
-            // Randomize typing speed for realism
-            let delay = Math.random() * 30 + 20;
-            if (currentLine.charAt(charIdx - 1) === ' ') delay += 20;
-            
-            // Fast output for scan results
-            if (lineIdx > 0 && lineIdx < 8) delay = 10;
-            
-            setTimeout(typeLine, delay);
-        } else {
-            html += "<br>";
-            el.innerHTML = html + '<span class="terminal-cursor"></span>';
-            lineIdx++;
-            charIdx = 0;
-            
-            // Delays between specific commands
-            let nextDelay = 300;
-            if (lineIdx === 1) nextDelay = 800; // wait after nmap
-            if (lineIdx === 9) nextDelay = 1500; // wait before exploit
-            if (lineIdx === 12) nextDelay = 800; // wait before success
-            
-            setTimeout(typeLine, nextDelay);
-        }
+  // ========================================================= back to top
+  function initBackToTop() {
+    const btn = $('#backToTop');
+    const ring = $('#progressRing');
+    const C = 2 * Math.PI * 16;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const top = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(1, top / max) : 0;
+      ring.style.strokeDashoffset = String(C * (1 - pct));
+      btn.classList.toggle('show', top > 300);
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    update();
+  }
+
+  // ================================================================ copy
+  function initCopy() {
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest && e.target.closest('[data-copy]');
+      if (!btn) return;
+      const text = btn.getAttribute('data-copy');
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        const ta = Object.assign(document.createElement('textarea'), { value: text });
+        ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e2) {}
+        ta.remove();
+      }
+      btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+      setTimeout(() => { btn.innerHTML = '<i class="fa-regular fa-copy"></i>'; }, 1400);
+      toast(`${t('copied')}: ${text}`, 'success');
+    });
+  }
+
+  function toast(text, status = 'success') {
+    if (typeof Notify !== 'function') return;
+    new Notify({ status, text, effect: 'slide', speed: 300, showIcon: true, autoclose: true, autotimeout: 2000, position: 'right bottom', gap: 10 });
+  }
+
+  // ============================================================ terminal
+  function initTerminal() {
+    const out = $('#termOut');
+    const form = $('#termForm');
+    const input = $('#termInput');
+    const body = $('#termBody');
+    if (!out || !form) return;
+
+    const history = [];
+    let hIdx = 0;
+    let busy = false;
+
+    const line = (html, cls = '') => {
+      const d = document.createElement('div');
+      d.className = 'ln ' + cls;
+      d.innerHTML = html;
+      out.appendChild(d);
+      body.scrollTop = body.scrollHeight;
+    };
+    const echoCmd = (cmd) => line(`<span class="p">reikage@tanh:~$</span> ${esc(cmd)}`, 'cmd');
+
+    const BANNER = [
+      '    ____       _ __ __                 ',
+      '   / __ \\___  (_) //_/___ _____ ____   ',
+      '  / /_/ / _ \\/ / ,< / __ `/ __ `/ _ \\  ',
+      ' / _, _/  __/ / /| / /_/ / /_/ /  __/  ',
+      '/_/ |_|\\___/_/_/ |_\\__,_/\\__, /\\___/   ',
+      '                        /____/         '
+    ].join('\n');
+
+    const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label || url)}</a>`;
+
+    const COMMANDS = {
+      help: () => [
+        '<span class="y">Lệnh có sẵn / available commands:</span>',
+        '  <span class="c">whoami</span>      · ai đây?            <span class="c">neofetch</span>   · thông tin hệ thống',
+        '  <span class="c">research</span>    · nghiên cứu         <span class="c">ace</span>        · ACE Cyber Security',
+        '  <span class="c">about</span>       · giới thiệu         <span class="c">skills</span>     · kỹ năng',
+        '  <span class="c">projects</span>    · dự án              <span class="c">ctf</span>        · thành tích CTF',
+        '  <span class="c">certs</span>       · chứng chỉ          <span class="c">socials</span>    · liên hệ',
+        '  <span class="c">music</span> [play|pause|next]          <span class="c">theme</span>      · sáng / tối',
+        '  <span class="c">lang</span>        · VI / EN            <span class="c">clear</span>      · xoá màn hình',
+        '<span class="m">  …và vài easter egg. Thử `cat flag.txt` xem 😉</span>'
+      ].join('\n'),
+      whoami: () => `<span class="g">reikage</span> — ${esc(data ? data.name : 'Phạm Tuấn Anh')} · ${esc(data ? L(data.title) : '')}`,
+      about: () => esc(data ? L(data.about) : ''),
+      neofetch: () => {
+        const info = [
+          `<span class="g">reikage</span>@<span class="g">tanh.online</span>`,
+          '<span class="m">-------------------</span>',
+          `<span class="b">Name</span>: ${esc(data ? data.name : '')}`,
+          `<span class="b">Role</span>: ${esc(data ? L(data.title) : '')}`,
+          `<span class="b">Startup</span>: ACE Cyber Security (founder)`,
+          `<span class="b">Research</span>: Adversarial ML · Edge AI · SLM`,
+          `<span class="b">Cert</span>: CTIGA — Red Team Leaders`,
+          `<span class="b">Host</span>: Proxmox LXC · Node.js ${'Express'}`,
+          `<span class="b">Music</span>: ${esc(window.Music ? (window.Music.title || '—') : '—')}`,
+          `<span class="b">Uptime</span>: ${Math.floor(performance.now() / 1000)}s`
+        ];
+        const art = BANNER.split('\n');
+        const rows = Math.max(art.length, info.length);
+        const lines = [];
+        for (let i = 0; i < rows; i++) lines.push(`<span class="c">${esc((art[i] || '').padEnd(40, ' '))}</span>${info[i] || ''}`);
+        return lines.join('\n');
+      },
+      research: () => data ? data.research.map((r) => `<span class="${r.state === 'wip' ? 'y' : 'g'}">▸ ${esc(r.title)}</span> <span class="m">[${esc(L(r.status))}]</span>\n  ${esc(L(r.subtitle))}\n  ${r.metrics.map((m) => `<span class="c">${esc(m.value)}</span> ${esc(L(m.label))}`).join('  ·  ')}${r.url ? '\n  ' + link(r.url) : ''}`).join('\n') : '',
+      ace: () => '<span class="y">ACE Cyber Security</span> — founder\n  ' + esc(data ? L(data.projects.find((p) => p.featured).desc) : '') + '\n  ' + link('https://acecyber.id.vn'),
+      skills: () => data ? data.skills.map((g) => `<span class="y">${esc(L(g.group).padEnd(16))}</span> ${g.items.map(esc).join(' · ')}`).join('\n') : '',
+      projects: () => data ? data.projects.map((p) => `<span class="g">▸ ${esc(p.name)}</span>  ${link(p.url)}\n  <span class="m">${esc(L(p.desc))}</span>`).join('\n') : '',
+      ctf: () => data ? data.ctf.map((e) => `<span class="${e.podium ? 'y' : 'c'}">${esc(e.rank.padEnd(7))}</span> ${esc(e.event)} <span class="m">(${esc(e.score)})</span>`).join('\n') : '',
+      certs: () => data ? data.certs.map((c) => `<span class="r">[${esc(c.short)}]</span> ${esc(c.name)} — ${esc(c.issuer)}\n  ${link(c.url, 'verify →')}`).join('\n') : '',
+      socials: () => data ? data.socials.map((s) => `<span class="b">${esc(s.name.padEnd(12))}</span> ${link(s.url)}`).concat([`<span class="b">${'Email'.padEnd(12)}</span> <a href="mailto:${esc(data.contact.email)}">${esc(data.contact.email)}</a>`]).join('\n') : '',
+      contact: () => COMMANDS.socials(),
+      ls: () => '<span class="b">projects/</span>  <span class="b">writeups/</span>  <span class="b">homelab/</span>  flag.txt  README.md',
+      'cat': (args) => {
+        const f = args[0] || '';
+        if (f === 'flag.txt') return '<span class="g">flag{y0u_f0und_m3_n0w_g0_pl4y_s0m3_CTF}</span>\n<span class="m">// gửi flag này qua email để nhận một lời chào 👋</span>';
+        if (f === 'README.md') return 'ReiKage — InfoSec student @ HUTECH. Gõ <span class="c">help</span> để xem lệnh.';
+        if (!f) return 'cat: thiếu tên file';
+        return `cat: ${esc(f)}: No such file or directory`;
+      },
+      sudo: () => '<span class="r">reikage is not in the sudoers file. This incident will be reported.</span>',
+      rm: (args) => args.join(' ').includes('-rf') ? '<span class="r">Nice try. Hệ thống được bảo vệ bởi ReiKage 🛡️</span>' : 'rm: permission denied',
+      echo: (args) => esc(args.join(' ')),
+      date: () => new Date().toString(),
+      pwd: () => '/home/reikage',
+      exit: () => 'logout… đùa thôi, ở lại thêm chút đi 😄',
+      history: () => history.map((h, i) => `${String(i + 1).padStart(4)}  ${esc(h)}`).join('\n'),
+      music: (args) => {
+        if (!window.Music) return 'music: audio not supported';
+        const a = args[0];
+        if (a === 'pause' || a === 'stop') { window.Music.pause(); return 'paused ⏸'; }
+        if (a === 'next') { window.Music.next(); return `▶ now playing: ${esc(window.Music.title)}`; }
+        if (a === 'play' || !a) { window.Music.play(); document.getElementById('player')?.classList.add('show'); return `▶ now playing: ${esc(window.Music.title)}`; }
+        return 'usage: music [play|pause|next]';
+      },
+      theme: () => { $('#themeToggle').click(); return `theme → ${currentTheme()}`; },
+      lang: () => { $('#langToggle').click(); return `lang → ${lang}`; },
+      clear: () => { out.innerHTML = ''; return null; },
+      banner: () => `<span class="c">${esc(BANNER)}</span>`
+    };
+
+    function run(raw) {
+      const cmd = raw.trim();
+      echoCmd(cmd);
+      if (!cmd) return;
+      history.push(cmd);
+      hIdx = history.length;
+      const [name, ...args] = cmd.split(/\s+/);
+      const fn = COMMANDS[name.toLowerCase()];
+      if (!fn) { line(`<span class="r">${esc(name)}: command not found</span> — gõ <span class="c">help</span>`); return; }
+      const res = fn(args);
+      if (res != null && res !== '') line(res);
     }
 
-    // Start typing after a short delay
-    setTimeout(typeLine, 1000);
-}
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (busy) return;
+      const v = input.value;
+      input.value = '';
+      run(v);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp') { if (hIdx > 0) { hIdx--; input.value = history[hIdx]; } e.preventDefault(); }
+      else if (e.key === 'ArrowDown') { if (hIdx < history.length) { hIdx++; input.value = history[hIdx] || ''; } e.preventDefault(); }
+      else if (e.key === 'Tab') {
+        e.preventDefault();
+        const v = input.value.trim().toLowerCase();
+        const hits = Object.keys(COMMANDS).filter((k) => k.startsWith(v));
+        if (hits.length === 1) input.value = hits[0] + ' ';
+        else if (hits.length > 1) { echoCmd(input.value); line(hits.join('  ')); }
+      } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); out.innerHTML = ''; }
+    });
+    body.addEventListener('click', () => { if (!window.getSelection().toString()) input.focus({ preventScroll: true }); });
 
-function initUtilities() {
-    // Clock Logic
-    function updateClock() {
-        const now = new Date();
-        const timeString = now.toLocaleTimeString('vi-VN', {
-            hour: '2-digit', minute: '2-digit', second: '2-digit'
-        });
-        const dateString = now.toLocaleDateString('vi-VN');
-        const clockEl = document.getElementById('currentTime');
-        if (clockEl) {
-            clockEl.textContent = `${timeString} - ${dateString}`;
-        }
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    // Lang Toggle
-    const langToggleBtn = document.getElementById('langToggle');
-    if(langToggleBtn) {
-        langToggleBtn.addEventListener('click', () => {
-            const nextLang = localStorage.getItem('lang') === 'en' ? 'vi' : 'en';
-            localStorage.setItem('lang', nextLang);
-            applyLanguage(nextLang);
-            if(window.currentProfileData) {
-                renderAllData(window.currentProfileData, nextLang);
-            }
-        });
-    }
-
-    // Theme Toggle Logic
-    const themeToggleBtn = document.getElementById('themeToggle');
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', () => {
-            document.body.classList.toggle('dark');
-            const isDark = document.body.classList.contains('dark');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            
-            const icon = themeToggleBtn.querySelector('i');
-            if (isDark) {
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            } else {
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-            }
-        });
-
-        if (localStorage.getItem('theme') === 'light') {
-            document.body.classList.remove('dark');
-            const icon = themeToggleBtn.querySelector('i');
-            if(icon) {
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-            }
-        }
-    }
-
-    // Scroll to Top logic
-    const backToTopBtn = document.getElementById('backToTop');
-    const scrollPercentEl = document.getElementById('scrollPercent');
-    
-    if(backToTopBtn && scrollPercentEl) {
-        window.addEventListener('scroll', () => {
-            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrollPercent = Math.round((scrollTop / scrollHeight) * 100);
-            
-            scrollPercentEl.textContent = `${scrollPercent}%`;
-
-            if (scrollTop > 200) {
-                backToTopBtn.style.display = 'flex';
-            } else {
-                backToTopBtn.style.display = 'none';
-            }
-        });
-
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-    }
-}
+    // Boot demo: type "neofetch" when the terminal first scrolls into view
+    const typeCmd = (cmd, done) => {
+      busy = true;
+      let i = 0;
+      const step = () => {
+        input.value = cmd.slice(0, ++i);
+        if (i < cmd.length) setTimeout(step, 70 + Math.random() * 60);
+        else setTimeout(() => { input.value = ''; run(cmd); busy = false; done && done(); }, 300);
+      };
+      step();
+    };
+    line('<span class="m">Last login: ' + new Date().toUTCString() + ' from 127.0.0.1</span>');
+    const start = () => typeCmd('neofetch', () => line('<span class="m">Gõ <span class="c">help</span> để xem các lệnh · type <span class="c">help</span> for commands</span>'));
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); setTimeout(start, 400); } }, { threshold: 0.4 });
+      io.observe(body);
+    } else start();
+  }
+})();

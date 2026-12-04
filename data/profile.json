@@ -1,0 +1,206 @@
+{
+  "name": "Phạm Tuấn Anh",
+  "alias": "ReiKage",
+  "handle": "reikageisme",
+  "title": {
+    "vi": "Security Researcher · Founder @ ACE Cyber Security",
+    "en": "Security Researcher · Founder @ ACE Cyber Security"
+  },
+  "badges": [
+    { "label": { "vi": "Founder · ACE Cyber Security", "en": "Founder · ACE Cyber Security" }, "icon": "fa-solid fa-rocket", "url": "https://acecyber.id.vn" },
+    { "label": { "vi": "Nghiên cứu Adversarial ML", "en": "Adversarial ML Research" }, "icon": "fa-solid fa-flask" },
+    { "label": { "vi": "ATTT @ HUTECH", "en": "InfoSec @ HUTECH" }, "icon": "fa-solid fa-graduation-cap" }
+  ],
+  "roles": {
+    "vi": ["Security Researcher", "Founder @ ACE Cyber Security", "Adversarial ML · Edge AI Security", "AI SOC · Threat Intelligence", "Web Security & Reverse Engineering"],
+    "en": ["Security Researcher", "Founder @ ACE Cyber Security", "Adversarial ML · Edge AI Security", "AI SOC · Threat Intelligence", "Web Security & Reverse Engineering"]
+  },
+  "status": {
+    "vi": "Đang nghiên cứu · Building ACE Cyber Security",
+    "en": "Researching · Building ACE Cyber Security"
+  },
+  "about": {
+    "vi": "Mình là Phạm Tuấn Anh (ReiKage) — nhà nghiên cứu bảo mật trẻ và founder của ACE Cyber Security, startup an ninh mạng cung cấp tư vấn, đánh giá và giám sát an toàn thông tin cho doanh nghiệp. Hướng nghiên cứu chính của mình là bảo mật AI: tấn công đối kháng nhắm vào tính sẵn sàng của các mô hình thị giác máy tính trên thiết bị biên, và đánh giá mô hình ngôn ngữ nhỏ cho bài toán an ninh mạng chạy hoàn toàn trên CPU. Song song, mình xây các sản phẩm bảo mật thực tế — từ nền tảng AI SOC giám sát 24/7, framework trinh sát web đến hạ tầng homelab Proxmox tự vận hành. Hiện là sinh viên An toàn thông tin tại HUTECH.",
+    "en": "I'm Phạm Tuấn Anh (ReiKage) — a security researcher and the founder of ACE Cyber Security, a startup offering security consulting, assessment and monitoring for businesses. My research focuses on AI security: adversarial attacks that target the availability of computer-vision models on edge devices, and evaluating compact language models for cybersecurity on CPU-only hardware. Alongside research I build real security products — from a 24/7 AI SOC platform and a web reconnaissance framework to a self-run Proxmox homelab. Currently studying Information Security at HUTECH."
+  },
+  "stats": [
+    { "value": "3", "label": { "vi": "nghiên cứu", "en": "research works" } },
+    { "value": "9", "label": { "vi": "dự án", "en": "projects" } },
+    { "value": "1", "label": { "vi": "startup", "en": "startup" } }
+  ],
+  "contact": {
+    "email": "ptuananh7787@gmail.com",
+    "phone": "0399737867",
+    "location": { "vi": "TP. Hồ Chí Minh, Việt Nam", "en": "Ho Chi Minh City, Vietnam" },
+    "school": { "vi": "HUTECH — ĐH Công nghệ TP.HCM", "en": "HUTECH University" }
+  },
+  "socials": [
+    { "name": "GitHub", "url": "https://github.com/reikageisme", "icon": "fa-brands fa-github", "sub": "reikageisme" },
+    { "name": "ACE Cyber Security", "url": "https://acecyber.id.vn", "icon": "fa-solid fa-shield-halved", "sub": "acecyber.id.vn" },
+    { "name": "Facebook", "url": "https://www.facebook.com/tuanh.467/", "icon": "fa-brands fa-facebook", "sub": "tuanh.467" },
+    { "name": "CTFtime", "url": "https://ctftime.org/team/412747", "icon": "fa-solid fa-flag", "sub": "6h4T 9pT pR0" }
+  ],
+  "stack": ["PyTorch", "YOLO", "FastAPI", "React", "TypeScript", "Node.js", "Rust", "Go", "Python", "eBPF", "PostgreSQL", "ClickHouse", "Docker", "Proxmox", "Nginx", "Burp Suite", "Ghidra", "IDA"],
+  "research": [
+    {
+      "title": "Sponge Patch",
+      "subtitle": { "vi": "Tấn công cạn kiệt tài nguyên qua NMS & hậu xử lý mask", "en": "Resource-exhaustion attacks through NMS & mask post-processing" },
+      "status": { "vi": "NCKH · HUTECH · 2026", "en": "Undergrad research · HUTECH · 2026" },
+      "state": "done",
+      "url": "https://github.com/reikageisme/Sponge-patch-nms",
+      "desc": { "vi": "Patch đối kháng không làm sai nhãn mà bơm số đối tượng trước NMS, kéo dài thời gian xử lý mỗi khung hình cho tới khi hệ thống thời gian thực lỡ hạn. Thí nghiệm đăng ký trước, mọi con số truy được về dữ liệu thô.", "en": "An adversarial patch that doesn't flip labels but inflates objects before NMS, stretching per-frame latency until real-time systems miss deadlines. Pre-registered experiments; every number traces back to raw logs." },
+      "metrics": [
+        { "value": "4.2×", "label": { "vi": "chậm hơn · CPU", "en": "slower · CPU" } },
+        { "value": "2.0×", "label": { "vi": "chậm hơn · GPU", "en": "slower · GPU" } },
+        { "value": "−47%", "label": { "vi": "độ trễ nhờ phòng thủ", "en": "latency w/ defense" } }
+      ],
+      "tags": ["YOLOv8-seg", "NMS", "Availability"]
+    },
+    {
+      "title": "Physical Visual DoS on Edge AI",
+      "subtitle": { "vi": "Tấn công đối kháng vật lý đa mô hình trên thiết bị biên", "en": "Universal physical adversarial attacks on edge devices" },
+      "status": { "vi": "NCKH · 2025 — 2026", "en": "Research · 2025 — 2026" },
+      "state": "done",
+      "url": "https://github.com/reikageisme/Adversarial_Attacks-NCKH",
+      "desc": { "vi": "Universal Ghost Patch: tối ưu patch hộp đen (GA/PSO), ensemble nhiều mô hình và EOT để patch vẫn hiệu quả khi in ra giấy và đưa trước camera của thiết bị biên.", "en": "Universal Ghost Patch: black-box patch optimisation (GA/PSO), multi-model ensembles and EOT so the patch still works when printed and shown to an edge camera." },
+      "metrics": [
+        { "value": "250", "label": { "vi": "kịch bản đánh giá", "en": "eval cases" } },
+        { "value": "1.4M", "label": { "vi": "dự đoán đã đo", "en": "predictions measured" } },
+        { "value": "EOT", "label": { "vi": "chạy ngoài đời thật", "en": "physical-world" } }
+      ],
+      "tags": ["Black-box", "Ensemble", "Edge AI"]
+    },
+    {
+      "title": "CyberSLM-CPU",
+      "subtitle": { "vi": "Đánh giá mô hình ngôn ngữ nhỏ cho an ninh mạng trên hệ thống chỉ có CPU", "en": "Evaluating compact language models for cybersecurity on CPU-only systems" },
+      "status": { "vi": "Paper 2 · đang thực hiện", "en": "Paper 2 · in progress" },
+      "state": "wip",
+      "desc": { "vi": "Đo chất lượng của SLM (~7B) trên một tác vụ an ninh mạng và khả năng triển khai inference hoàn toàn bằng CPU — cho các tổ chức không có GPU.", "en": "Measuring how compact (~7B) language models perform on a cybersecurity task and whether inference can run entirely on CPUs — for organisations without GPUs." },
+      "metrics": [
+        { "value": "~7B", "label": { "vi": "cỡ mô hình", "en": "model size" } },
+        { "value": "CPU", "label": { "vi": "chỉ dùng CPU", "en": "CPU-only" } },
+        { "value": "LLM", "label": { "vi": "× an ninh mạng", "en": "× security" } }
+      ],
+      "tags": ["SLM", "LLM Security", "Inference"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "ACE Cyber Security",
+      "featured": true,
+      "role": { "vi": "Founder", "en": "Founder" },
+      "url": "https://acecyber.id.vn",
+      "tags": ["Startup", "Security Services", "AI SOC"],
+      "desc": { "vi": "Startup an ninh mạng mình sáng lập: tư vấn, đánh giá, giám sát và ứng cứu sự cố an toàn thông tin cho doanh nghiệp. Sản phẩm lõi là Aegis SOC — nền tảng giám sát an ninh mạng có AI trực 24/7.", "en": "The security startup I founded: consulting, assessment, monitoring and incident response for businesses. Its core product is Aegis SOC — a network security monitoring platform with a 24/7 AI watch officer." },
+      "modules": ["Dashboard", "Threat Map", "SIEM", "Incidents · SOAR", "Detection Rules", "Asset Inventory", "Infra Control", "AISOC 24/7"],
+      "points": {
+        "vi": ["Agent giám sát mạng dựa trên eBPF", "Threat intel: OTX, ThreatFox, AbuseIPDB + bản đồ tấn công", "AI SOC 24/7 cảnh báo IP lạ qua Telegram", "Rule phát hiện kiểu Sigma, xử lý sự cố SOAR-lite"],
+        "en": ["eBPF-based network monitoring agent", "Threat intel: OTX, ThreatFox, AbuseIPDB + live attack map", "24/7 AI SOC alerting on strange IPs via Telegram", "Sigma-like detection rules, SOAR-lite incident flow"]
+      }
+    },
+    {
+      "name": "ACEDA",
+      "role": { "vi": "Lead Developer", "en": "Lead Developer" },
+      "url": "https://aceda.id.vn",
+      "tags": ["TypeScript", "Node.js", "CI/CD"],
+      "desc": { "vi": "Nền tảng học tập & thi trực tuyến cho học sinh THPT: kho tài liệu, ngân hàng đề, chấm điểm. 236 API endpoint, CI/CD qua GHCR, test bằng Playwright.", "en": "Learning & online-exam platform for high-school students: materials, question banks, grading. 236 API endpoints, CI/CD via GHCR, Playwright tests." }
+    },
+    {
+      "name": "FalseAlarm",
+      "role": { "vi": "Tác giả", "en": "Author" },
+      "url": "https://github.com/reikageisme/falsealarm",
+      "extra": { "label": "PyPI", "url": "https://pypi.org/project/falsealarm/" },
+      "tags": ["Python", "Go", "Recon"],
+      "desc": { "vi": "Framework trinh sát web bất đồng bộ: orchestrator Python asyncio + worker Go (fasthttp), template nuclei/YAML, báo cáo HTML tự chứa, AI triage.", "en": "Async web recon framework: Python asyncio orchestrator + Go (fasthttp) workers, nuclei/YAML templates, self-contained HTML reports, AI triage." }
+    },
+    {
+      "name": "Medic VN Forum",
+      "role": { "vi": "Full-stack", "en": "Full-stack" },
+      "url": "https://forums.medicvn.com",
+      "tags": ["React", "Hono", "PostgreSQL"],
+      "desc": { "vi": "Diễn đàn y tế cộng đồng: phân quyền RBAC, kiểm duyệt nội dung lai, báo cáo vi phạm và dashboard thống kê cho quản trị viên.", "en": "Community health forum: RBAC, hybrid content moderation, abuse reporting and an analytics dashboard for admins." }
+    },
+    {
+      "name": "ROK FAQ",
+      "role": { "vi": "Full-stack", "en": "Full-stack" },
+      "url": "https://rokfaq.com",
+      "tags": ["Next.js", "Prisma", "Docker"],
+      "desc": { "vi": "Nền tảng kiến thức, công cụ và cộng đồng cho người chơi Rise of Kingdoms Việt Nam.", "en": "Knowledge base, tools and community for Vietnamese Rise of Kingdoms players." }
+    },
+    {
+      "name": "HeheNAS OS",
+      "role": { "vi": "Tác giả", "en": "Author" },
+      "url": "https://github.com/reikageisme/HeheNasOs",
+      "tags": ["Rust", "Raspberry Pi", "Linux"],
+      "desc": { "vi": "Hệ điều hành NAS siêu nhẹ viết bằng Rust cho Raspberry Pi 3B: SMB/NFS, firewall nftables, HTTPS, tách quyền, cập nhật A/B tự rollback.", "en": "Ultra-light NAS OS in Rust for Raspberry Pi 3B: SMB/NFS, nftables, HTTPS, privilege separation, A/B updates with auto-rollback." }
+    },
+    {
+      "name": "CTF Academy",
+      "role": { "vi": "Tác giả", "en": "Author" },
+      "url": "https://lab.tanh.online",
+      "extra": { "label": "Source", "url": "https://github.com/reikageisme/Lab" },
+      "tags": ["Education", "JavaScript", "nginx"],
+      "desc": { "vi": "Giáo án tự học CTF tiếng Việt: 70 bài giảng, 100 bài tập tự chấm, Linux Playground giả lập ngay trên trình duyệt.", "en": "Vietnamese self-study CTF course: 70 lessons, 100 auto-graded exercises, an in-browser Linux playground." }
+    },
+    {
+      "name": "Monka LED Studio",
+      "role": { "vi": "Reverse & dev", "en": "Reverse & dev" },
+      "tags": ["WebHID", "Reverse Engineering", "USB"],
+      "desc": { "vi": "Hãng không hỗ trợ nên mình tự dò giao thức USB HID của bàn phím Monka 3067 (chip SONiX) và viết app web điều khiển LED: 20 hiệu ứng, tô từng phím, phát GIF lên đèn.", "en": "No vendor support, so I reverse-engineered the USB HID protocol of the Monka 3067 keyboard (SONiX chip) and built a web app for its LEDs: 20 effects, per-key paint, GIFs on the lights." }
+    },
+    {
+      "name": "Homelab Rack",
+      "role": { "vi": "Hạ tầng & phần cứng", "en": "Infra & hardware" },
+      "tags": ["Proxmox", "LXC", "3D Print"],
+      "desc": { "vi": "Tủ rack 10 inch tự thiết kế & in 3D, chạy cụm Proxmox/LXC tự host toàn bộ dịch vụ — kể cả trang web bạn đang xem.", "en": "Self-designed, 3D-printed 10-inch rack running a Proxmox/LXC cluster that self-hosts all my services — including this site." }
+    }
+  ],
+  "journey": [
+    {
+      "title": { "vi": "Founder", "en": "Founder" },
+      "org": "ACE Cyber Security",
+      "period": { "vi": "2026 — nay", "en": "2026 — now" },
+      "desc": { "vi": "Xây dựng startup an ninh mạng và nền tảng Aegis SOC.", "en": "Building a security startup and the Aegis SOC platform." }
+    },
+    {
+      "title": { "vi": "Nghiên cứu viên (NCKH)", "en": "Undergraduate Researcher" },
+      "org": "HUTECH",
+      "period": { "vi": "2025 — nay", "en": "2025 — now" },
+      "desc": { "vi": "Bảo mật AI: tấn công đối kháng lên thị giác máy tính, SLM cho an ninh mạng.", "en": "AI security: adversarial attacks on computer vision, SLMs for cybersecurity." }
+    },
+    {
+      "title": { "vi": "Sinh viên An toàn thông tin", "en": "Information Security Student" },
+      "org": "HUTECH",
+      "period": { "vi": "Hiện tại", "en": "Present" },
+      "desc": { "vi": "Web security, khai thác nhị phân, dịch ngược; đang học thêm phân tích mã độc và CCNA.", "en": "Web security, binary exploitation, reverse engineering; learning malware analysis and CCNA." }
+    }
+  ],
+  "skills": [
+    { "group": { "vi": "AI Security", "en": "AI Security" }, "icon": "fa-solid fa-brain", "items": ["Adversarial ML", "EOT", "Black-box Opt.", "YOLO", "PyTorch", "SLM eval"] },
+    { "group": { "vi": "Offensive", "en": "Offensive" }, "icon": "fa-solid fa-bug", "items": ["Web Exploitation", "Recon", "Reverse", "Pwn", "Burp Suite", "Ghidra / IDA"] },
+    { "group": { "vi": "Defensive", "en": "Defensive" }, "icon": "fa-solid fa-shield-halved", "items": ["SOC / SIEM", "Threat Intel", "eBPF", "Sigma rules", "Hardening"] },
+    { "group": { "vi": "Engineering", "en": "Engineering" }, "icon": "fa-solid fa-code", "items": ["Python", "TypeScript", "Rust", "Go", "C / C++", "FastAPI", "React"] },
+    { "group": { "vi": "Hạ tầng", "en": "Infrastructure" }, "icon": "fa-solid fa-server", "items": ["Linux", "Proxmox / LXC", "Docker", "CI/CD", "Nginx"] }
+  ],
+  "ctf": [
+    { "event": "HUTECH CTF 2025 — The Maze of Shadows", "rank": "Top 3", "score": "4559 pts", "podium": true },
+    { "event": "VSL CTF 2026", "rank": "#31", "score": "Web · Re · Pwn" },
+    { "event": "WannaGame Championship 2025", "rank": "#38", "score": "3200 pts" },
+    { "event": "M*CTF 2025 Quals", "rank": "#92", "score": "201 pts" },
+    { "event": "GlacierCTF 2025", "rank": "#136", "score": "450 pts" }
+  ],
+  "certs": [
+    {
+      "name": "Certified Threat Intelligence & Governance Analyst",
+      "short": "CTIGA",
+      "issuer": "Red Team Leaders",
+      "url": "https://courses.redteamleaders.com/exams/92f9ada1-f557-450f-a21f-8ae56c42bb0f",
+      "badge": "https://images.coursestack.com/92f9ada1-f557-450f-a21f-8ae56c42bb0f/9a2fa7a5-a015-49a7-a6c8-7c9be291af47",
+      "desc": { "vi": "Threat Intelligence, quản trị & vòng đời tình báo mối đe doạ.", "en": "Threat intelligence programs, governance and the intelligence lifecycle." }
+    }
+  ],
+  "payment": [
+    { "name": "PayPal", "icon": "fa-brands fa-paypal", "holder": "Phạm Tuấn Anh", "account": "ptuananh7787@gmail.com" },
+    { "name": "MoMo", "icon": "fa-solid fa-wallet", "holder": "Phạm Tuấn Anh", "account": "0399737867" }
+  ]
+}
