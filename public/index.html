@@ -15,15 +15,16 @@
         try {
             var t = localStorage.getItem('theme');
             if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-            if (localStorage.getItem('lang') === 'en') document.documentElement.setAttribute('lang', 'en');
+            var l = localStorage.getItem('lang');
+            if (l === 'en' || l === 'ru') document.documentElement.setAttribute('lang', l);
         } catch (e) {}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;800&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@1.0.4/dist/simple-notify.css">
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="is-intro">
     <!-- Background video (same footage as the original GIFs, real 60fps) -->
@@ -57,7 +58,7 @@
 
     <!-- Floating nav -->
     <nav class="dock glass" id="dock" aria-label="Sections">
-        <a href="#top" class="dock-brand mono" aria-label="Top"><span class="brand-mark">RK</span></a>
+        <a href="#top" class="dock-brand mono" aria-label="Top"><span class="brand-mark"><img src="img/avatar-alya.jpg" alt="" width="30" height="30"></span></a>
         <a href="#about" data-nav="about"><i class="fa-solid fa-user"></i><span data-i18n="navAbout">Giới thiệu</span></a>
         <a href="#research" data-nav="research"><i class="fa-solid fa-flask"></i><span data-i18n="navResearch">Nghiên cứu</span></a>
         <a href="#projects" data-nav="projects"><i class="fa-solid fa-cube"></i><span data-i18n="navProjects">Dự án</span></a>
@@ -74,7 +75,9 @@
     <main class="bento" id="top">
         <!-- Header -->
         <section class="card card-header reveal">
-            <div class="avatar-ring" data-beat><img src="img/avata.jpg" alt="Avatar Phạm Tuấn Anh"></div>
+            <div class="avatar-ring" data-beat>
+                <video class="avatar-media" src="img/avatar-alya.mp4" poster="img/avatar-alya.jpg" muted loop playsinline autoplay preload="auto" aria-label="Avatar Alya"></video>
+            </div>
             <div class="hero">
                 <div class="status-pill mono"><span class="dot"></span><span id="statusText">Đang nghiên cứu</span></div>
                 <h1 class="hero-name">
@@ -191,7 +194,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/simple-notify@1.0.4/dist/simple-notify.min.js"></script>
     <script src="security.js?v=3"></script>
-    <script src="music.js?v=2"></script>
-    <script src="app-core.js?v=6"></script>
+    <script src="music.js?v=3"></script>
+    <script src="app-core.js?v=7"></script>
 </body>
 </html>

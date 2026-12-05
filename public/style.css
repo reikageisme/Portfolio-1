@@ -18,7 +18,7 @@
   --shade: radial-gradient(ellipse at center, rgba(7, 11, 20, 0) 0%, rgba(7, 11, 20, 0.5) 100%);
   --radius: 22px;
   --blur: 12px;
-  --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 }
 
@@ -161,7 +161,7 @@ a { color: inherit; }
   box-shadow: 0 0 calc(26px + var(--beat, 0) * 40px) rgba(34, 211, 238, calc(.35 + var(--beat, 0) * .55));
   transform: scale(calc(1 + var(--beat, 0) * 0.04));
 }
-.avatar-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 3px solid var(--bg); }
+.avatar-ring img, .avatar-ring .avatar-media { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 3px solid var(--bg); background: var(--bg); }
 @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 @keyframes spin-ring { to { --angle: 360deg; } }
 
@@ -190,7 +190,9 @@ a { color: inherit; }
   display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
   font-weight: 700; font-size: .8rem; color: #fff;
   background: conic-gradient(from 200deg, var(--accent), var(--accent-2), var(--hot), var(--accent));
+  padding: 2px;
 }
+.brand-mark img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 1.5px solid var(--bg); }
 .dock-sep { width: 1px; height: 22px; background: var(--line); margin: 0 6px; }
 .dock-btn {
   width: 36px; height: 36px; border-radius: 50%;

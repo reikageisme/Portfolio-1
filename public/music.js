@@ -218,6 +218,18 @@
       o.connect(g); g.connect(hard ? hardSat : softSat);
       o.start(t); o.stop(t + dur + 0.05);
     },
+    // plucky saw bass (Eurobeat octave bass)
+    bass(out, t, midi, dur, gain = 0.2) {
+      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = 'sawtooth'; o.frequency.value = mtof(midi);
+      o2.type = 'sawtooth'; o2.frequency.value = mtof(midi); o2.detune.value = 9;
+      f.type = 'lowpass'; f.Q.value = 7;
+      f.frequency.setValueAtTime(2600, t);
+      f.frequency.exponentialRampToValueAtTime(320, t + dur);
+      env(g, t, 0.003, gain, dur);
+      o.connect(f); o2.connect(f); f.connect(g); g.connect(out);
+      o.start(t); o2.start(t); o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+    },
     supersaw(out, t, midis, dur, gain = 0.05, cutoff = 4200, voices = 5) {
       const f = ctx.createBiquadFilter(), g = ctx.createGain();
       f.type = 'lowpass'; f.Q.value = 1.2;
@@ -297,6 +309,18 @@
     gainNode.gain.linearRampToValueAtTime(1, t + rel);
   };
 
+  // song structure: plan = [[sectionName, bars], ...]; after the last section it loops from plan[loopFrom]
+  function sectionOf(plan, loopFrom, bar) {
+    const total = plan.reduce((a, p) => a + p[1], 0);
+    const loopStart = plan.slice(0, loopFrom).reduce((a, p) => a + p[1], 0);
+    let b = bar >= total ? loopStart + ((bar - total) % (total - loopStart)) : bar;
+    for (const [type, len] of plan) {
+      if (b < len) return { type, i: b, len };
+      b -= len;
+    }
+    return { type: plan[plan.length - 1][0], i: 0, len: plan[plan.length - 1][1] };
+  }
+
   // ----------------------------------------------------------------- songs
   /* "Shibuya Drift" — Tokyo drift EDM, 136 BPM, E minor / miyako-bushi hook.
      intro (koto) → build (snare roll + riser) → drop (supersaw, 808, sidechain)
@@ -314,17 +338,7 @@
       const duck = ctx.createGain(); duck.connect(bus);
       return { drums, dfilt, duck };
     },
-    section(bar) {
-      const plan = this.plan;
-      const total = plan.reduce((a, p) => a + p[1], 0);
-      const loopStart = plan.slice(0, this.loopFrom).reduce((a, p) => a + p[1], 0);
-      let b = bar >= total ? loopStart + ((bar - total) % (total - loopStart)) : bar;
-      for (const [type, len] of plan) {
-        if (b < len) return { type, i: b, len };
-        b -= len;
-      }
-      return { type: 'drop', i: 0, len: 16 };
-    },
+    section(bar) { return sectionOf(this.plan, this.loopFrom, bar); },
     step(s, t, st, bus, S) {
       const HOOK = [
         [[0, 76, 3], [3, 76, 3], [6, 77, 2], [8, 76, 2], [10, 71, 2], [12, 72, 2], [14, 71, 2]],
@@ -421,6 +435,99 @@
       }
       // drop 2 adds the drift-phonk cowbell answer
       if (d2 && sec.i % 2 === 1 && hookNote) I.cowbell(bus, t + st * 0.5, hookNote[1] + 12, 0.12);
+    }
+  };
+
+  /* "Kanjo Chaser" — Eurobeat, 156 BPM, B minor (Bm G A F#m), for the light (white Chaser) background.
+     intro → verse (octave bass + arp) → pre-chorus (snare build + riser) → chorus (brass lead + stabs) → break → loops to verse */
+  const kanjoChaser = {
+    title: 'Kanjo Chaser',
+    artist: 'ReiKage · Eurobeat (live synth)',
+    bpm: 156,
+    plan: [['intro', 4], ['verse', 8], ['pre', 4], ['chorus', 16], ['break', 4]],
+    loopFrom: 1,
+    setup(bus) {
+      const duck = ctx.createGain(); duck.connect(bus);
+      const drums = ctx.createGain();
+      const dfilt = ctx.createBiquadFilter(); dfilt.type = 'lowpass'; dfilt.frequency.value = 900;
+      drums.connect(dfilt); dfilt.connect(bus);
+      return { duck, drums, dfilt };
+    },
+    section(bar) { return sectionOf(this.plan, this.loopFrom, bar); },
+    step(s, t, st, bus, S) {
+      const CH = [[59, 62, 66], [55, 59, 62], [57, 61, 64], [54, 57, 61]];
+      const ROOT = [35, 31, 33, 30];
+      const HOOK = [
+        [[0, 78, 2], [2, 78, 2], [4, 76, 2], [6, 74, 2], [8, 76, 2], [10, 78, 2], [12, 81, 2], [14, 78, 2]],
+        [[0, 79, 2], [2, 79, 2], [4, 78, 2], [6, 76, 2], [8, 74, 2], [10, 76, 2], [12, 79, 2], [14, 78, 2]],
+        [[0, 76, 2], [2, 76, 2], [4, 78, 2], [6, 81, 2], [8, 83, 2], [10, 81, 2], [12, 78, 2], [14, 76, 2]],
+        [[0, 78, 6], [6, 73, 2], [8, 76, 4], [12, 73, 4]]
+      ];
+      const bar = Math.floor(s / 16), pos = s % 16;
+      const sec = this.section(bar);
+      const ci = sec.i % 4;
+      const barDur = st * 16;
+      const chord = CH[ci];
+      const arp = [chord[0] + 12, chord[1] + 12, chord[2] + 12, chord[1] + 24];
+      const hookNote = HOOK[ci].find((n) => n[0] === pos);
+
+      // octave bass: low on the beat, high on the offbeat (8ths)
+      const octBass = (gain) => { if (pos % 2 === 0) I.bass(S.duck, t, ROOT[ci] + 12 + (pos % 4 === 2 ? 12 : 0), st * 1.7, gain); };
+      const drums = (full) => {
+        if (pos % 4 === 0) { I.kick(S.drums, t, 0.95, 150, 46, 0.32); pump(S.duck, t, 0.4, st * 2.5); }
+        if (pos === 4 || pos === 12) { I.snare(S.drums, t, 0.38, 220); if (full) I.clap(S.drums, t, 0.3); }
+        if (pos % 4 === 2) I.hat(S.drums, t, 0.11, true);
+        else if (full) I.hat(S.drums, t, 0.045);
+      };
+
+      if (sec.type === 'intro') {
+        if (pos === 0) S.dfilt.frequency.setTargetAtTime(900 + sec.i * 500, t, 0.05);
+        I.pluck(bus, t, arp[pos % 4], 0.04, 'sawtooth');
+        if (sec.i >= 2) drums(false);
+        if (sec.i === 3 && pos >= 8 && pos % 2 === 0) I.snare(S.drums, t, 0.2 + (pos - 8) * 0.03);
+        return;
+      }
+
+      if (sec.type === 'verse') {
+        if (sec.i === 0 && pos === 0) { S.dfilt.frequency.setValueAtTime(20000, t); I.crash(bus, t, 0.18); }
+        drums(true);
+        octBass(0.2);
+        I.pluck(bus, t, arp[pos % 4], 0.035, 'square');
+        if (pos === 0) I.pad(S.duck, t, chord, barDur, 0.035, 1400);
+        return;
+      }
+
+      if (sec.type === 'pre') {
+        const prog = (sec.i * 16 + pos) / (sec.len * 16);
+        if (sec.i === 0 && pos === 0) I.riser(bus, t, barDur * sec.len - st * 2, 0.13);
+        if (pos % 4 === 0) { I.kick(S.drums, t, 0.9, 150, 46, 0.3); pump(S.duck, t, 0.45, st * 2.5); }
+        const every = sec.i < 2 ? 4 : sec.i === 2 ? 2 : 1;
+        if (pos % every === 0 && !(sec.i === 3 && pos >= 14)) I.snare(S.drums, t, 0.2 + prog * 0.3, 210 + prog * 140);
+        octBass(0.18);
+        if (pos === 0) I.supersaw(S.duck, t, chord.map((m) => m + 12), barDur, 0.018 + prog * 0.025, 1200 + prog * 3500);
+        return;
+      }
+
+      if (sec.type === 'chorus') {
+        if (sec.i === 0 && pos === 0) { I.crash(bus, t, 0.24); I.subDrop(bus, t, 0.35); }
+        if (sec.i === 8 && pos === 0) I.crash(bus, t, 0.16);
+        drums(true);
+        octBass(0.22);
+        // brass stab on the downbeat, offbeat chord pushes
+        if (pos === 0) I.supersaw(S.duck, t, chord.map((m) => m + 12), st * 3, 0.045, 6500, 4);
+        if (pos === 6 || pos === 10) I.supersaw(S.duck, t, chord.map((m) => m + 12), st * 1.2, 0.03, 5000, 3);
+        if (hookNote) {
+          I.lead(bus, t, hookNote[1], st * hookNote[2] * 0.9, 0.065);
+          I.pluck(bus, t, hookNote[1] + 12, 0.03, 'square');
+        }
+        I.pluck(bus, t, arp[(pos + 2) % 4] - 12, 0.02, 'sawtooth');
+        return;
+      }
+
+      // break: pad + arp, kick only on the last bar
+      if (pos === 0) { S.dfilt.frequency.setTargetAtTime(1200, t, 0.05); I.pad(S.duck, t, chord, barDur, 0.05, 1600); }
+      I.pluck(bus, t, arp[pos % 4], 0.035, 'sawtooth');
+      if (sec.i === sec.len - 1) { if (pos % 4 === 0) I.kick(S.drums, t, 0.7); if (pos >= 8 && pos % 2 === 0) I.snare(S.drums, t, 0.25); }
     }
   };
 
@@ -686,7 +793,7 @@
   }
 
   async function loadPlaylist() {
-    const builtIn = [shibuyaDrift, tunnelRun, neonDrift].map((song) => ({ title: song.title, artist: song.artist, song }));
+    const builtIn = [shibuyaDrift, kanjoChaser, tunnelRun, neonDrift].map((song) => ({ title: song.title, artist: song.artist, song }));
     playlist = builtIn;
     try {
       const r = await fetch('/api/music');
@@ -698,11 +805,27 @@
     emit();
   }
 
+  // each background has its own theme song
+  const THEME_SONG = { dark: shibuyaDrift, light: kanjoChaser };
+  const themeIndex = (theme) => playlist.findIndex((p) => p.song === THEME_SONG[theme]);
+  const hasFiles = () => playlist.some((p) => !p.song);
+
   window.Music = {
-    start() {
+    // called from the "enter" click (a user gesture, so audio is allowed)
+    start(theme) {
       if (!AC) return;
       document.getElementById('player')?.classList.add('show');
+      if (!loaded && !hasFiles() && themeIndex(theme) >= 0) index = themeIndex(theme);
       if (store.get('music') !== 'off') play(); else emit();
+    },
+    // theme toggled: switch to that background's song (crossfade) unless the visitor is on their own files
+    setTheme(theme) {
+      const i = themeIndex(theme);
+      if (i < 0 || hasFiles() || i === index) return;
+      const onThemeSong = playlist[index] && Object.values(THEME_SONG).includes(playlist[index].song);
+      if (!onThemeSong) return; // they picked another track by hand: leave it
+      index = i;
+      if (loaded && playing) loadTrack(index); else { loaded = false; emit(); }
     },
     play, pause, next, setVolume,
     get playing() { return playing; },

@@ -12,9 +12,9 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let lang = store.get('lang') === 'en' ? 'en' : 'vi';
+  let lang = store.get('lang') || 'vi';
   let data = null;
-  const L = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? (v[lang] ?? v.vi ?? '') : v);
+  const L = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? (v[lang] ?? v.en ?? v.vi ?? '') : v);
 
   const UI = {
     vi: {
@@ -38,9 +38,24 @@
       footer: 'self-hosted on a Proxmox homelab', email: 'Email', phone: 'Phone', location: 'Location', school: 'School',
       copied: 'Copied', copy: 'Copy', readPaper: 'Code & data →', visit: 'Visit',
       verify: 'View certificate', holder: 'Account holder', loadErr: 'Could not load profile data.'
+    },
+    ru: {
+      about: 'Обо мне', socials: 'Связь', contact: 'Контакты', skills: 'Навыки', journey: 'Путь',
+      research: 'Исследования', researchLead: 'Фокус: безопасность ИИ — как атакуют модели компьютерного зрения и языковые модели и как их защищать.',
+      projects: 'Проекты', ctf: 'CTF (с командой 6h4T 9pT pR0)', certs: 'Сертификаты и достижения', donate: 'Угостить кофе',
+      navAbout: 'Обо мне', navResearch: 'Исследования', navProjects: 'Проекты', navContact: 'Контакты',
+      ctaContact: 'Связаться', ctaResearch: 'Исследования',
+      enter: 'Нажмите, чтобы войти', introHint: 'фоновая музыка · включите звук', introTag: 'Исследователь безопасности · основатель ACE Cyber Security',
+      footer: 'на собственном Proxmox-хоумлабе', email: 'Email', phone: 'Телефон', location: 'Город', school: 'Университет',
+      copied: 'Скопировано', copy: 'Копировать', readPaper: 'Код и данные →', visit: 'Открыть',
+      verify: 'Открыть сертификат', holder: 'Получатель', loadErr: 'Не удалось загрузить данные профиля.'
     }
   };
-  const t = (k) => UI[lang][k] || k;
+  const LANGS = ['vi', 'en', 'ru'];
+  const FLAGS = { vi: 'vn', en: 'gb', ru: 'ru' };
+  const LOCALES = { vi: 'vi-VN', en: 'en-GB', ru: 'ru-RU' };
+  if (!LANGS.includes(lang)) lang = 'vi';
+  const t = (k) => UI[lang][k] || UI.en[k] || k;
 
   // ================================================================ boot
   document.addEventListener('DOMContentLoaded', async () => {
@@ -77,8 +92,8 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     const flag = $('#langToggle img');
     if (flag) {
-      flag.src = lang === 'en' ? 'https://flagcdn.com/w40/gb.png' : 'https://flagcdn.com/w40/vn.png';
-      flag.alt = lang === 'en' ? 'EN' : 'VI';
+      flag.src = `https://flagcdn.com/w40/${FLAGS[lang]}.png`;
+      flag.alt = lang.toUpperCase();
     }
   }
 
@@ -227,12 +242,13 @@
       store.set('theme', next);
       sync();
       if (window.__swapBackground) window.__swapBackground(next);
+      if (window.Music) window.Music.setTheme(next);
     });
   }
 
   function initLangToggle() {
     $('#langToggle').addEventListener('click', () => {
-      lang = lang === 'vi' ? 'en' : 'vi';
+      lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
       store.set('lang', lang);
       applyStaticText();
       renderAll();
@@ -251,7 +267,7 @@
       done = true;
       intro.classList.add('is-leaving');
       document.body.classList.remove('is-intro');
-      if (window.Music) window.Music.start();
+      if (window.Music) window.Music.start(currentTheme());
       setTimeout(() => {
         const v = intro.querySelector('video');
         if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
@@ -292,7 +308,7 @@
     const el = $('#currentTime');
     const fmt = () => {
       const now = new Date();
-      const loc = lang === 'en' ? 'en-GB' : 'vi-VN';
+      const loc = LOCALES[lang];
       const time = now.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
       const date = now.toLocaleDateString(loc, { timeZone: 'Asia/Ho_Chi_Minh' });
       el.textContent = `${time} · ${date} (GMT+7)`;
