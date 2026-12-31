@@ -695,7 +695,7 @@
     if (!('mediaSession' in navigator)) return;
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: tr.title, artist: tr.artist || 'tanh.online',
+        title: tr.title, artist: tr.artist || 'taunahn.id.vn',
         artwork: [{ src: 'img/avata.jpg', sizes: '256x256', type: 'image/jpeg' }]
       });
       navigator.mediaSession.setActionHandler('play', play);

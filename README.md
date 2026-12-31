@@ -3,7 +3,7 @@
 
   # 🛡️ ReiKage (Phạm Tuấn Anh) — InfoSec Portfolio
 
-  **Trang cá nhân của mình tại [tanh.online](https://tanh.online): Security Researcher · Founder @ [ACE Cyber Security](https://acecyber.id.vn).**
+  **Trang cá nhân của mình tại [taunahn.id.vn](https://taunahn.id.vn): Security Researcher · Founder @ [ACE Cyber Security](https://acecyber.id.vn).**
 
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
   [![Node.js](https://img.shields.io/badge/Backend-Node.js_Express-339933.svg?logo=nodedotjs)](https://nodejs.org/)
@@ -105,7 +105,7 @@ ffmpeg -i input.gif -vf "fps=60,format=yuv420p" -c:v libx264 -crf 22 -movflags +
 ## 📞 Liên hệ
 - **Tác giả:** Phạm Tuấn Anh (ReiKage / Таник)
 - **GitHub:** [reikageisme](https://github.com/reikageisme) · **CTFtime:** [6h4T 9pT pR0](https://ctftime.org/team/412747)
-- **Web:** [tanh.online](https://tanh.online)
+- **Web:** [taunahn.id.vn](https://taunahn.id.vn)
 
 ## ⚖️ License
 [MIT License](LICENSE).

@@ -436,7 +436,7 @@
     $('#paperClose').addEventListener('click', close);
     dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); }); // click on the backdrop
     window.__openPaper = open;
-    // shareable link: tanh.online/#paper opens the summary once the visitor is past the intro
+    // shareable link: taunahn.id.vn/#paper opens the summary once the visitor is past the intro
     if (location.hash === '#paper') window.__openPaperAfterIntro = true;
   }
 
@@ -637,7 +637,7 @@
       out.appendChild(d);
       body.scrollTop = body.scrollHeight;
     };
-    const echoCmd = (cmd) => line(`<span class="p">reikage@tanh:~$</span> ${esc(cmd)}`, 'cmd');
+    const echoCmd = (cmd) => line(`<span class="p">reikage@taunahn:~$</span> ${esc(cmd)}`, 'cmd');
 
     const BANNER = [
       '    ____       _ __ __                 ',
@@ -667,7 +667,7 @@
       about: () => esc(data ? L(data.about) : ''),
       neofetch: () => {
         const info = [
-          `<span class="g">reikage</span>@<span class="g">tanh.online</span>`,
+          `<span class="g">reikage</span>@<span class="g">taunahn.id.vn</span>`,
           '<span class="m">-------------------</span>',
           `<span class="b">Name</span>: ${esc(data ? data.name : '')}`,
           `<span class="b">Role</span>: ${esc(data ? L(data.title) : '')}`,
