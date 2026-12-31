@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog · ReiKage</title>
+    <meta name="description" content="Vulnerability write-ups by ReiKage (Phạm Tuấn Anh).">
+    <meta name="theme-color" content="#070b14">
+    <meta property="og:title" content="Blog">
+    <meta property="og:description" content="Vulnerability write-ups by ReiKage (Phạm Tuấn Anh).">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://taunahn.id.vn/blog/en.html">
+    <meta property="og:image" content="https://taunahn.id.vn/blog/squishy-squashfs/cover.webp">
+    <link rel="canonical" href="https://taunahn.id.vn/blog/en.html">
+    <link rel="alternate" hreflang="vi" href="https://taunahn.id.vn/blog/">
+    <link rel="alternate" hreflang="en" href="https://taunahn.id.vn/blog/en.html">
+    <link rel="alternate" hreflang="ru" href="https://taunahn.id.vn/blog/ru.html">
+    <link rel="icon" href="/img/avata.jpg" type="image/jpeg">
+    <script>
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;800&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/style.css?v=10">
+    <link rel="stylesheet" href="/blog/blog.css?v=2">
+</head>
+<body class="blog">
+    <div class="bg-layer" aria-hidden="true">
+        <video id="bgVideo" class="bg-video" muted loop playsinline preload="none" data-dark="/background/bg-dark.mp4" data-light="/background/bg-light.mp4"></video>
+        <div class="bg-shade"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-scan"></div>
+    </div>
+
+    <nav class="dock glass" aria-label="Sections">
+        <a href="/" class="dock-brand mono" aria-label="ReiKage"><span class="brand-mark"><img src="/img/avatar-alya.jpg" alt="" width="30" height="30"></span></a>
+        <a href="/#about" aria-label="About"><i class="fa-solid fa-user"></i><span>About</span></a>
+        <a href="/#research" aria-label="Research"><i class="fa-solid fa-flask"></i><span>Research</span></a>
+        <a href="/#projects" aria-label="Projects"><i class="fa-solid fa-cube"></i><span>Projects</span></a>
+        <a href="/blog/en.html" class="active" aria-label="Blog"><i class="fa-solid fa-pen-nib"></i><span>Blog</span></a>
+        <a href="/#contact" aria-label="Contact"><i class="fa-solid fa-paper-plane"></i><span>Contact</span></a>
+        <span class="dock-sep"></span>
+        <a class="dock-btn" id="langNext" href="/blog/ru.html" hreflang="ru" data-lang="ru" aria-label="Change language: RU"><img src="https://flagcdn.com/w40/gb.png" width="22" height="15" alt="EN"></a>
+        <button class="dock-btn" id="themeToggle" type="button" aria-label="Light / Dark"><i class="fa-solid fa-sun"></i></button>
+    </nav>
+
+    <main class="post-wrap">
+        <section class="card post-list">
+            <h1><i class="fa-solid fa-pen-nib"></i> Blog</h1>
+            <p class="section-lead">Write-ups of vulnerabilities I found, after public disclosure.</p>
+            <a class="post-item" href="/blog/squishy-squashfs/en.html">
+                <img src="/blog/squishy-squashfs/cover.webp" width="1600" height="900" alt="">
+                <span class="post-item-body">
+                    <span class="paper-state"><i class="fa-solid fa-shield-halved"></i> Published · fixed</span>
+                    <strong>Two entries, one name, one file outside</strong>
+                    <span class="post-sub">A SquashFS extraction bug in squishy — GHSA-x96p-2xv3-8263</span>
+                    <span class="desc">A SquashFS image with two entries of the same name made squishy write files outside the extraction directory. Cause, test results and fix.</span>
+                    <span class="post-meta mono">31 December 2026 · 4 min read · CVSS 6.1</span>
+                </span>
+            </a>
+        </section>
+    </main>
+
+    <footer class="site-footer mono">
+        <span>© 2026 <a href="https://github.com/reikageisme" target="_blank" rel="noopener">ReiKage</a></span>
+        <span class="sep">//</span>
+        <a href="https://acecyber.id.vn" target="_blank" rel="noopener">ACE Cyber Security</a>
+        <span class="sep">//</span>
+        <span>self-hosted on a Proxmox homelab</span> <i class="fa-solid fa-server"></i>
+    </footer>
+
+    <script src="/blog/blog.js?v=1"></script>
+</body>
+</html>

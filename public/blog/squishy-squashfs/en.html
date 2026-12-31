@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two entries, one name, one file outside · ReiKage</title>
+    <meta name="description" content="A SquashFS image with two entries of the same name made squishy write files outside the extraction directory. Cause, test results and fix.">
+    <meta name="theme-color" content="#070b14">
+    <meta property="og:title" content="Two entries, one name, one file outside">
+    <meta property="og:description" content="A SquashFS image with two entries of the same name made squishy write files outside the extraction directory. Cause, test results and fix.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://taunahn.id.vn/blog/squishy-squashfs/en.html">
+    <meta property="og:image" content="https://taunahn.id.vn/blog/squishy-squashfs/cover.webp">
+    <link rel="canonical" href="https://taunahn.id.vn/blog/squishy-squashfs/en.html">
+    <link rel="alternate" hreflang="vi" href="https://taunahn.id.vn/blog/squishy-squashfs/">
+    <link rel="alternate" hreflang="en" href="https://taunahn.id.vn/blog/squishy-squashfs/en.html">
+    <link rel="alternate" hreflang="ru" href="https://taunahn.id.vn/blog/squishy-squashfs/ru.html">
+    <link rel="icon" href="/img/avata.jpg" type="image/jpeg">
+    <script>
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;800&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/style.css?v=10">
+    <link rel="stylesheet" href="/blog/blog.css?v=2">
+</head>
+<body class="blog">
+    <div class="bg-layer" aria-hidden="true">
+        <video id="bgVideo" class="bg-video" muted loop playsinline preload="none" data-dark="/background/bg-dark.mp4" data-light="/background/bg-light.mp4"></video>
+        <div class="bg-shade"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-scan"></div>
+    </div>
+
+    <nav class="dock glass" aria-label="Sections">
+        <a href="/" class="dock-brand mono" aria-label="ReiKage"><span class="brand-mark"><img src="/img/avatar-alya.jpg" alt="" width="30" height="30"></span></a>
+        <a href="/#about" aria-label="About"><i class="fa-solid fa-user"></i><span>About</span></a>
+        <a href="/#research" aria-label="Research"><i class="fa-solid fa-flask"></i><span>Research</span></a>
+        <a href="/#projects" aria-label="Projects"><i class="fa-solid fa-cube"></i><span>Projects</span></a>
+        <a href="/blog/en.html" class="active" aria-label="Blog"><i class="fa-solid fa-pen-nib"></i><span>Blog</span></a>
+        <a href="/#contact" aria-label="Contact"><i class="fa-solid fa-paper-plane"></i><span>Contact</span></a>
+        <span class="dock-sep"></span>
+        <a class="dock-btn" id="langNext" href="/blog/squishy-squashfs/ru.html" hreflang="ru" data-lang="ru" aria-label="Change language: RU"><img src="https://flagcdn.com/w40/gb.png" width="22" height="15" alt="EN"></a>
+        <button class="dock-btn" id="themeToggle" type="button" aria-label="Light / Dark"><i class="fa-solid fa-sun"></i></button>
+    </nav>
+
+    <main class="post-wrap">
+        <a class="post-back mono" href="/blog/en.html"><i class="fa-solid fa-arrow-left"></i> All posts</a>
+        <article class="post card">
+            <header class="post-head">
+                <span class="paper-state"><i class="fa-solid fa-shield-halved"></i> Published · fixed</span>
+                <h1>Two entries, one name, one file outside</h1>
+                <p class="post-sub">A SquashFS extraction bug in squishy — GHSA-x96p-2xv3-8263</p>
+                <p class="post-meta mono"><i class="fa-regular fa-calendar"></i> 31 December 2026 · 4 min read · Reported by: <a href="https://github.com/reikageisme" target="_blank" rel="noopener">@reikageisme</a></p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary btn-sm" href="https://github.com/pkgforge/squishy/security/advisories/GHSA-x96p-2xv3-8263" target="_blank" rel="noopener"><i class="fa-solid fa-shield-halved"></i> Official advisory</a>
+                    <a class="btn btn-sm" href="https://github.com/pkgforge/squishy" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> squishy source</a>
+                </div>
+            </header>
+
+            <div class="metrics"><div class="metric"><b>6.1</b><span>CVSS · medium</span></div><div class="metric"><b>0.5.4</b><span>fixed version</span></div><div class="metric"><b>1 day</b><span>from report to fix</span></div></div>
+            <p class="pm-tldr"><b class="mono">TL;DR</b> squishy is a Rust library and command-line tool that reads and extracts SquashFS and DwarFS images, such as the data inside an AppImage file. I found that a crafted SquashFS image could make squishy create or overwrite files anywhere the extracting user can write. The issue is fixed in 0.5.4, and users should update.</p>
+            <dl class="facts" aria-label="Vulnerability details"><div><dt>Advisory</dt><dd>GHSA-x96p-2xv3-8263 (CVE requested, no ID yet)</dd></div><div><dt>Affected</dt><dd>squishy 0.5.3 · squishy-cli 0.2.2 – 0.5.3</dd></div><div><dt>Weakness</dt><dd>CWE-22 (path traversal) · CWE-59 (link following)</dd></div><div><dt>CVSS 3.1</dt><dd>AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L</dd></div></dl>
+
+            <h2><span class="idx mono">01</span><i class="fa-solid fa-bug"></i> How it happens</h2>
+            <p>On a normal file system, a directory cannot hold two entries with the same name. A SquashFS image is only data, though, and whoever builds it can write anything. The library squishy uses to read images (backhand) does not reject duplicate names.</p>
+            <figure class="flow" aria-label="A SquashFS image with two entries of the same name made squishy write files outside the extraction directory. Cause, test results and fix.">
+                <div class="node img"><small>Inside the image</small><b class="mono">image.squashfs</b><code><em>a</em> → ../../victim</code><span>symlink</span><code><em>a</em>/pwned.txt</code><span>file</span></div>
+                <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+                <div class="node out"><small>Extraction directory</small><b class="mono">output/</b><code><em>a</em> → ../../victim</code><span>symlink is created first</span></div>
+                <div class="arrow hot"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>follows the symlink</span></div>
+                <div class="node vic"><small>Outside</small><b class="mono">victim/</b><code>pwned.txt</code><span>the file lands here</span></div>
+            </figure>
+            <ol><li>squishy creates the symlink <code>a</code>, which points outside the extraction directory.</li><li>squishy creates the directory <code>a</code>. The path already exists and, through the symlink, it is a directory, so no error is raised.</li><li>squishy writes <code>a/pwned.txt</code>. The operating system follows the symlink and the file ends up outside.</li></ol>
+            <p>The second case is shorter: a symlink <code>a</code> that points to a file, followed by a regular file also named <code>a</code>. The content overwrites the target. This is the same bug class as CVE-2021-41072 in squashfs-tools.</p>
+
+            <h2><span class="idx mono">02</span><i class="fa-solid fa-code"></i> The vulnerable code</h2>
+            <p>Shortened from <code>SquashFS::extract</code> in 0.5.3:</p>
+            <div class="codebox"><button class="copy-btn" type="button" data-copy-code data-done="Copied" aria-label="Copy" title="Copy"><i class="fa-regular fa-copy"></i></button><pre class="mono" tabindex="0"><code>let path = dest.join(relative);
+
+match &amp;node.inner {
+    InnerNode::File(file) =&gt; {
+        fs::create_dir_all(parent)?;          // follows an existing symlink
+        let mut out = File::create(&amp;path)?;   // follows it too
+        std::io::copy(&amp;mut source, &amp;mut out)?;
+    }
+    InnerNode::Symlink(link) =&gt; {
+        symlink(&amp;link.link, &amp;path)?;          // the image picks the target
+    }
+    // ...
+}</code></pre></div>
+            <p>The path is joined correctly and always looks like it is inside the destination. What is missing is a check for a symlink already on the way, and a check for duplicate names. The command <code>squishy unsquashfs --write</code> has its own extraction loop with the same problem.</p>
+
+            <h2><span class="idx mono">03</span><i class="fa-solid fa-chart-simple"></i> Test results</h2>
+            <p>I ran each case 20 times with the official binaries of the project. The control has a symlink and a directory with <b>different names</b>.</p>
+            <div class="table-scroll" tabindex="0"><table class="runs"><thead><tr><th scope="col">Case</th><th scope="col">v0.5.3 release</th><th scope="col">0.5.4</th></tr></thead><tbody><tr><th scope="row">Control</th><td class="ok"><b class="mono">0/20</b> <span>wrote outside</span><i class="bar" style="--v:0%"></i></td><td class="ok"><b class="mono">0/20</b> <span>wrote outside</span><i class="bar" style="--v:0%"></i></td></tr><tr><th scope="row">Symlink + directory, same name</th><td class="bad"><b class="mono">7/20</b> <span>wrote outside</span><i class="bar" style="--v:35%"></i></td><td class="ok"><b class="mono">20/20</b> <span>refused</span><i class="bar" style="--v:100%"></i></td></tr><tr><th scope="row">Symlink + file, same name</th><td class="bad"><b class="mono">16/20</b> <span>wrote outside</span><i class="bar" style="--v:80%"></i></td><td class="ok"><b class="mono">20/20</b> <span>refused</span><i class="bar" style="--v:100%"></i></td></tr></tbody></table></div>
+            <p>The old binary did not write outside in every run because the tool extracts entries in parallel, so their order changes. An attacker only needs it to work once. In my original report I used a debug build, and both cases were 20/20. The full reproducer is in the official advisory.</p>
+
+            <h2><span class="idx mono">04</span><i class="fa-solid fa-triangle-exclamation"></i> Impact</h2>
+            <ul><li>The victim has to extract an untrusted image, for example to look inside an unknown AppImage without running it.</li><li>Files are written with the permissions of the user who extracts. Overwriting a file such as <code>~/.bashrc</code> could lead to code execution, but I tested only the file write, not code execution.</li><li>I found no third-party project that calls <code>SquashFS::extract</code>. In particular, soar does not.</li></ul>
+            <p>Rust prevents many memory errors, but this is a logic error: as far as the compiler is concerned, every operation above is valid.</p>
+
+            <h2><span class="idx mono">05</span><i class="fa-solid fa-screwdriver-wrench"></i> The 0.5.4 fix</h2>
+            <ul><li>Images with duplicate paths or <code>..</code> in a path are rejected before anything is written.</li><li>Symlinks are created after all other entries.</li><li>Existing symlinks below the destination are not followed.</li></ul>
+            <p>During the review, the maintainer also found a similar problem in <code>dwarfs-extract --write</code>, confirmed that CLI versions back to 0.2.2 are affected, and fixed several crashes on malformed images. That part is their work, not mine.</p>
+
+            <h2><span class="idx mono">06</span><i class="fa-solid fa-clock-rotate-left"></i> Timeline</h2>
+            <ol class="timeline"><li><div class="t-head"><b class="mono">30 Dec 2026</b></div><p>I reported the issue privately through GitHub. The first fix reached the source code the same day.</p></li><li><div class="t-head"><b class="mono">31 Dec 2026</b></div><p>The maintainer confirmed the issue, requested a CVE ID, released 0.5.4 and published the advisory.</p></li></ol>
+            <p>Thanks to QaidVoid, the squishy maintainer, for the fast and careful work.</p>
+
+            <h2><span class="idx mono">07</span><i class="fa-solid fa-circle-check"></i> What to do</h2>
+            <ol><li>Update squishy and squishy-cli to 0.5.4 or later.</li><li>Do not extract unknown images or archives with an administrator account. Use a container or a virtual machine.</li><li>If you write an extraction tool: reject duplicate paths, create symlinks last, and never write through an existing symlink.</li></ol>
+
+            <p class="post-note">I used AI assistance to find the issue and to write this article. The numbers in the table come from real runs.</p>
+            <div class="hero-actions"><a class="btn btn-sm" href="/#research"><i class="fa-solid fa-flask"></i> Back to research</a><a class="btn btn-sm" href="/blog/en.html"><i class="fa-solid fa-pen-nib"></i> All posts</a></div>
+        </article>
+    </main>
+
+    <footer class="site-footer mono">
+        <span>© 2026 <a href="https://github.com/reikageisme" target="_blank" rel="noopener">ReiKage</a></span>
+        <span class="sep">//</span>
+        <a href="https://acecyber.id.vn" target="_blank" rel="noopener">ACE Cyber Security</a>
+        <span class="sep">//</span>
+        <span>self-hosted on a Proxmox homelab</span> <i class="fa-solid fa-server"></i>
+    </footer>
+
+    <script src="/blog/blog.js?v=1"></script>
+</body>
+</html>

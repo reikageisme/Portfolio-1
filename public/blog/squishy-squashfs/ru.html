@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Две записи, одно имя, один файл снаружи · ReiKage</title>
+    <meta name="description" content="Образ SquashFS с двумя одноимёнными записями заставлял squishy записывать файлы за пределы каталога распаковки. Причина, результаты проверки и исправление.">
+    <meta name="theme-color" content="#070b14">
+    <meta property="og:title" content="Две записи, одно имя, один файл снаружи">
+    <meta property="og:description" content="Образ SquashFS с двумя одноимёнными записями заставлял squishy записывать файлы за пределы каталога распаковки. Причина, результаты проверки и исправление.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://taunahn.id.vn/blog/squishy-squashfs/ru.html">
+    <meta property="og:image" content="https://taunahn.id.vn/blog/squishy-squashfs/cover.webp">
+    <link rel="canonical" href="https://taunahn.id.vn/blog/squishy-squashfs/ru.html">
+    <link rel="alternate" hreflang="vi" href="https://taunahn.id.vn/blog/squishy-squashfs/">
+    <link rel="alternate" hreflang="en" href="https://taunahn.id.vn/blog/squishy-squashfs/en.html">
+    <link rel="alternate" hreflang="ru" href="https://taunahn.id.vn/blog/squishy-squashfs/ru.html">
+    <link rel="icon" href="/img/avata.jpg" type="image/jpeg">
+    <script>
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;800&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/style.css?v=10">
+    <link rel="stylesheet" href="/blog/blog.css?v=2">
+</head>
+<body class="blog">
+    <div class="bg-layer" aria-hidden="true">
+        <video id="bgVideo" class="bg-video" muted loop playsinline preload="none" data-dark="/background/bg-dark.mp4" data-light="/background/bg-light.mp4"></video>
+        <div class="bg-shade"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-scan"></div>
+    </div>
+
+    <nav class="dock glass" aria-label="Sections">
+        <a href="/" class="dock-brand mono" aria-label="ReiKage"><span class="brand-mark"><img src="/img/avatar-alya.jpg" alt="" width="30" height="30"></span></a>
+        <a href="/#about" aria-label="Обо мне"><i class="fa-solid fa-user"></i><span>Обо мне</span></a>
+        <a href="/#research" aria-label="Исследования"><i class="fa-solid fa-flask"></i><span>Исследования</span></a>
+        <a href="/#projects" aria-label="Проекты"><i class="fa-solid fa-cube"></i><span>Проекты</span></a>
+        <a href="/blog/ru.html" class="active" aria-label="Blog"><i class="fa-solid fa-pen-nib"></i><span>Blog</span></a>
+        <a href="/#contact" aria-label="Контакты"><i class="fa-solid fa-paper-plane"></i><span>Контакты</span></a>
+        <span class="dock-sep"></span>
+        <a class="dock-btn" id="langNext" href="/blog/squishy-squashfs/" hreflang="vi" data-lang="vi" aria-label="Сменить язык: VI"><img src="https://flagcdn.com/w40/ru.png" width="22" height="15" alt="RU"></a>
+        <button class="dock-btn" id="themeToggle" type="button" aria-label="Светлая / тёмная"><i class="fa-solid fa-sun"></i></button>
+    </nav>
+
+    <main class="post-wrap">
+        <a class="post-back mono" href="/blog/ru.html"><i class="fa-solid fa-arrow-left"></i> Все статьи</a>
+        <article class="post card">
+            <header class="post-head">
+                <span class="paper-state"><i class="fa-solid fa-shield-halved"></i> Опубликовано · исправлено</span>
+                <h1>Две записи, одно имя, один файл снаружи</h1>
+                <p class="post-sub">Ошибка распаковки SquashFS в squishy — GHSA-x96p-2xv3-8263</p>
+                <p class="post-meta mono"><i class="fa-regular fa-calendar"></i> 31 декабря 2026 · 4 мин чтения · Сообщил об ошибке: <a href="https://github.com/reikageisme" target="_blank" rel="noopener">@reikageisme</a></p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary btn-sm" href="https://github.com/pkgforge/squishy/security/advisories/GHSA-x96p-2xv3-8263" target="_blank" rel="noopener"><i class="fa-solid fa-shield-halved"></i> Официальное уведомление</a>
+                    <a class="btn btn-sm" href="https://github.com/pkgforge/squishy" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Исходный код squishy</a>
+                </div>
+            </header>
+
+            <div class="metrics"><div class="metric"><b>6.1</b><span>CVSS · средний</span></div><div class="metric"><b>0.5.4</b><span>исправленная версия</span></div><div class="metric"><b>1 день</b><span>от отчёта до исправления</span></div></div>
+            <p class="pm-tldr"><b class="mono">TL;DR</b> squishy — это библиотека и консольная утилита на Rust для чтения и распаковки образов SquashFS и DwarFS, например данных внутри файла AppImage. Я обнаружил, что специально созданный образ SquashFS может заставить squishy создать или перезаписать файл в любом месте, куда у пользователя есть право записи. Ошибка исправлена в версии 0.5.4, пользователям стоит обновиться.</p>
+            <dl class="facts" aria-label="Сведения об уязвимости"><div><dt>Уведомление</dt><dd>GHSA-x96p-2xv3-8263 (CVE запрошен, номера пока нет)</dd></div><div><dt>Затронуты</dt><dd>squishy 0.5.3 · squishy-cli 0.2.2 – 0.5.3</dd></div><div><dt>Тип ошибки</dt><dd>CWE-22 (выход за пределы каталога) · CWE-59 (переход по ссылке)</dd></div><div><dt>CVSS 3.1</dt><dd>AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L</dd></div></dl>
+
+            <h2><span class="idx mono">01</span><i class="fa-solid fa-bug"></i> Как это происходит</h2>
+            <p>В обычной файловой системе в одном каталоге не может быть двух записей с одинаковым именем. Но образ SquashFS — это просто данные, и его автор может записать туда что угодно. Библиотека, которой squishy читает образы (backhand), не отклоняет повторяющиеся имена.</p>
+            <figure class="flow" aria-label="Образ SquashFS с двумя одноимёнными записями заставлял squishy записывать файлы за пределы каталога распаковки. Причина, результаты проверки и исправление.">
+                <div class="node img"><small>Внутри образа</small><b class="mono">image.squashfs</b><code><em>a</em> → ../../victim</code><span>симлинк</span><code><em>a</em>/pwned.txt</code><span>файл</span></div>
+                <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+                <div class="node out"><small>Каталог распаковки</small><b class="mono">output/</b><code><em>a</em> → ../../victim</code><span>симлинк создаётся первым</span></div>
+                <div class="arrow hot"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>переход по симлинку</span></div>
+                <div class="node vic"><small>Снаружи</small><b class="mono">victim/</b><code>pwned.txt</code><span>файл попадает сюда</span></div>
+            </figure>
+            <ol><li>squishy создаёт симлинк <code>a</code>, который ведёт за пределы каталога распаковки.</li><li>squishy создаёт каталог <code>a</code>. Путь уже существует и через симлинк является каталогом, поэтому ошибки нет.</li><li>squishy записывает <code>a/pwned.txt</code>. Операционная система переходит по симлинку, и файл оказывается снаружи.</li></ol>
+            <p>Второй случай ещё короче: симлинк <code>a</code> указывает прямо на файл, а за ним идёт обычный файл с тем же именем <code>a</code>. Содержимое перезаписывает целевой файл. Это тот же класс ошибок, что и CVE-2021-41072 в squashfs-tools.</p>
+
+            <h2><span class="idx mono">02</span><i class="fa-solid fa-code"></i> Уязвимый код</h2>
+            <p>Сокращённый фрагмент <code>SquashFS::extract</code> из версии 0.5.3:</p>
+            <div class="codebox"><button class="copy-btn" type="button" data-copy-code data-done="Скопировано" aria-label="Копировать" title="Копировать"><i class="fa-regular fa-copy"></i></button><pre class="mono" tabindex="0"><code>let path = dest.join(relative);
+
+match &amp;node.inner {
+    InnerNode::File(file) =&gt; {
+        fs::create_dir_all(parent)?;          // идёт по готовому симлинку
+        let mut out = File::create(&amp;path)?;   // тоже идёт по симлинку
+        std::io::copy(&amp;mut source, &amp;mut out)?;
+    }
+    InnerNode::Symlink(link) =&gt; {
+        symlink(&amp;link.link, &amp;path)?;          // цель задаёт образ
+    }
+    // ...
+}</code></pre></div>
+            <p>Путь собирается правильно и всегда выглядит так, будто он внутри каталога назначения. Не хватает проверки, нет ли уже на этом пути симлинка, и проверки на повторяющиеся имена. У команды <code>squishy unsquashfs --write</code> свой цикл распаковки с той же ошибкой.</p>
+
+            <h2><span class="idx mono">03</span><i class="fa-solid fa-chart-simple"></i> Результаты проверки</h2>
+            <p>Каждый случай я запускал 20 раз на официальных сборках проекта. В контрольном образе симлинк и каталог имеют <b>разные имена</b>.</p>
+            <div class="table-scroll" tabindex="0"><table class="runs"><thead><tr><th scope="col">Случай</th><th scope="col">Релиз v0.5.3</th><th scope="col">Версия 0.5.4</th></tr></thead><tbody><tr><th scope="row">Контроль</th><td class="ok"><b class="mono">0/20</b> <span>запись снаружи</span><i class="bar" style="--v:0%"></i></td><td class="ok"><b class="mono">0/20</b> <span>запись снаружи</span><i class="bar" style="--v:0%"></i></td></tr><tr><th scope="row">Симлинк + каталог, одно имя</th><td class="bad"><b class="mono">7/20</b> <span>запись снаружи</span><i class="bar" style="--v:35%"></i></td><td class="ok"><b class="mono">20/20</b> <span>отклонено</span><i class="bar" style="--v:100%"></i></td></tr><tr><th scope="row">Симлинк + файл, одно имя</th><td class="bad"><b class="mono">16/20</b> <span>запись снаружи</span><i class="bar" style="--v:80%"></i></td><td class="ok"><b class="mono">20/20</b> <span>отклонено</span><i class="bar" style="--v:100%"></i></td></tr></tbody></table></div>
+            <p>Старая версия писала наружу не при каждом запуске: утилита распаковывает записи параллельно, и их порядок меняется. Атакующему достаточно одного удачного раза. В исходном отчёте я использовал отладочную сборку, и там оба случая дали 20/20. Полный код воспроизведения есть в официальном уведомлении.</p>
+
+            <h2><span class="idx mono">04</span><i class="fa-solid fa-triangle-exclamation"></i> Последствия</h2>
+            <ul><li>Жертва должна сама распаковать недоверенный образ, например чтобы заглянуть внутрь незнакомого AppImage, не запуская его.</li><li>Файлы записываются с правами того, кто распаковывает. Перезапись файла вроде <code>~/.bashrc</code> может привести к выполнению кода, но я проверял только запись файла, а не выполнение кода.</li><li>Я не нашёл сторонних проектов, которые вызывают <code>SquashFS::extract</code>. В частности, soar его не вызывает.</li></ul>
+            <p>Rust предотвращает многие ошибки памяти, но это логическая ошибка: для компилятора все описанные операции корректны.</p>
+
+            <h2><span class="idx mono">05</span><i class="fa-solid fa-screwdriver-wrench"></i> Исправление в 0.5.4</h2>
+            <ul><li>Образы с повторяющимися путями или с <code>..</code> в пути отклоняются до начала записи.</li><li>Симлинки создаются после всех остальных записей.</li><li>Переход по уже существующим симлинкам внутри каталога назначения не выполняется.</li></ul>
+            <p>Во время проверки сопровождающий также нашёл похожую проблему в <code>dwarfs-extract --write</code>, подтвердил, что затронуты версии CLI начиная с 0.2.2, и исправил несколько сбоев на повреждённых образах. Это заслуга сопровождающего, а не моя.</p>
+
+            <h2><span class="idx mono">06</span><i class="fa-solid fa-clock-rotate-left"></i> Хронология</h2>
+            <ol class="timeline"><li><div class="t-head"><b class="mono">30.12.2026</b></div><p>Я конфиденциально сообщил об ошибке через GitHub. Первое исправление попало в код в тот же день.</p></li><li><div class="t-head"><b class="mono">31.12.2026</b></div><p>Сопровождающий подтвердил ошибку, запросил номер CVE, выпустил 0.5.4 и опубликовал уведомление.</p></li></ol>
+            <p>Спасибо QaidVoid, сопровождающему squishy, за быструю и тщательную работу.</p>
+
+            <h2><span class="idx mono">07</span><i class="fa-solid fa-circle-check"></i> Что делать</h2>
+            <ol><li>Обновите squishy и squishy-cli до версии 0.5.4 или новее.</li><li>Не распаковывайте незнакомые образы и архивы под учётной записью администратора. Используйте контейнер или виртуальную машину.</li><li>Если вы пишете распаковщик: отклоняйте повторяющиеся пути, создавайте симлинки последними и никогда не пишите через существующий симлинк.</li></ol>
+
+            <p class="post-note">При поиске ошибки и подготовке статьи я использовал помощь ИИ. Числа в таблице получены в реальных запусках.</p>
+            <div class="hero-actions"><a class="btn btn-sm" href="/#research"><i class="fa-solid fa-flask"></i> К исследованиям</a><a class="btn btn-sm" href="/blog/ru.html"><i class="fa-solid fa-pen-nib"></i> Все статьи</a></div>
+        </article>
+    </main>
+
+    <footer class="site-footer mono">
+        <span>© 2026 <a href="https://github.com/reikageisme" target="_blank" rel="noopener">ReiKage</a></span>
+        <span class="sep">//</span>
+        <a href="https://acecyber.id.vn" target="_blank" rel="noopener">ACE Cyber Security</a>
+        <span class="sep">//</span>
+        <span>на собственном Proxmox-хоумлабе</span> <i class="fa-solid fa-server"></i>
+    </footer>
+
+    <script src="/blog/blog.js?v=1"></script>
+</body>
+</html>

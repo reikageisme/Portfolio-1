@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hai mục trùng tên, một file ghi ra ngoài · ReiKage</title>
+    <meta name="description" content="Một ảnh SquashFS có hai mục trùng tên khiến squishy ghi file ra ngoài thư mục giải nén. Nguyên nhân, kết quả kiểm tra và bản vá.">
+    <meta name="theme-color" content="#070b14">
+    <meta property="og:title" content="Hai mục trùng tên, một file ghi ra ngoài">
+    <meta property="og:description" content="Một ảnh SquashFS có hai mục trùng tên khiến squishy ghi file ra ngoài thư mục giải nén. Nguyên nhân, kết quả kiểm tra và bản vá.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://taunahn.id.vn/blog/squishy-squashfs/">
+    <meta property="og:image" content="https://taunahn.id.vn/blog/squishy-squashfs/cover.webp">
+    <link rel="canonical" href="https://taunahn.id.vn/blog/squishy-squashfs/">
+    <link rel="alternate" hreflang="vi" href="https://taunahn.id.vn/blog/squishy-squashfs/">
+    <link rel="alternate" hreflang="en" href="https://taunahn.id.vn/blog/squishy-squashfs/en.html">
+    <link rel="alternate" hreflang="ru" href="https://taunahn.id.vn/blog/squishy-squashfs/ru.html">
+    <link rel="icon" href="/img/avata.jpg" type="image/jpeg">
+    <script>
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;800&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/style.css?v=10">
+    <link rel="stylesheet" href="/blog/blog.css?v=2">
+</head>
+<body class="blog">
+    <div class="bg-layer" aria-hidden="true">
+        <video id="bgVideo" class="bg-video" muted loop playsinline preload="none" data-dark="/background/bg-dark.mp4" data-light="/background/bg-light.mp4"></video>
+        <div class="bg-shade"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-scan"></div>
+    </div>
+
+    <nav class="dock glass" aria-label="Sections">
+        <a href="/" class="dock-brand mono" aria-label="ReiKage"><span class="brand-mark"><img src="/img/avatar-alya.jpg" alt="" width="30" height="30"></span></a>
+        <a href="/#about" aria-label="Giới thiệu"><i class="fa-solid fa-user"></i><span>Giới thiệu</span></a>
+        <a href="/#research" aria-label="Nghiên cứu"><i class="fa-solid fa-flask"></i><span>Nghiên cứu</span></a>
+        <a href="/#projects" aria-label="Dự án"><i class="fa-solid fa-cube"></i><span>Dự án</span></a>
+        <a href="/blog/" class="active" aria-label="Blog"><i class="fa-solid fa-pen-nib"></i><span>Blog</span></a>
+        <a href="/#contact" aria-label="Liên hệ"><i class="fa-solid fa-paper-plane"></i><span>Liên hệ</span></a>
+        <span class="dock-sep"></span>
+        <a class="dock-btn" id="langNext" href="/blog/squishy-squashfs/en.html" hreflang="en" data-lang="en" aria-label="Đổi ngôn ngữ: EN"><img src="https://flagcdn.com/w40/vn.png" width="22" height="15" alt="VI"></a>
+        <button class="dock-btn" id="themeToggle" type="button" aria-label="Sáng / tối"><i class="fa-solid fa-sun"></i></button>
+    </nav>
+
+    <main class="post-wrap">
+        <a class="post-back mono" href="/blog/"><i class="fa-solid fa-arrow-left"></i> Tất cả bài viết</a>
+        <article class="post card">
+            <header class="post-head">
+                <span class="paper-state"><i class="fa-solid fa-shield-halved"></i> Đã công bố · đã vá</span>
+                <h1>Hai mục trùng tên, một file ghi ra ngoài</h1>
+                <p class="post-sub">Lỗi giải nén SquashFS trong squishy — GHSA-x96p-2xv3-8263</p>
+                <p class="post-meta mono"><i class="fa-regular fa-calendar"></i> 31/12/2026 · 4 phút đọc · Người báo lỗi: <a href="https://github.com/reikageisme" target="_blank" rel="noopener">@reikageisme</a></p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary btn-sm" href="https://github.com/pkgforge/squishy/security/advisories/GHSA-x96p-2xv3-8263" target="_blank" rel="noopener"><i class="fa-solid fa-shield-halved"></i> Thông báo gốc</a>
+                    <a class="btn btn-sm" href="https://github.com/pkgforge/squishy" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Mã nguồn squishy</a>
+                </div>
+            </header>
+
+            <div class="metrics"><div class="metric"><b>6.1</b><span>CVSS · trung bình</span></div><div class="metric"><b>0.5.4</b><span>bản đã vá</span></div><div class="metric"><b>1 ngày</b><span>từ báo lỗi đến bản vá</span></div></div>
+            <p class="pm-tldr"><b class="mono">TL;DR</b> squishy là thư viện và công cụ dòng lệnh viết bằng Rust, dùng để đọc và giải nén ảnh SquashFS và DwarFS, ví dụ phần dữ liệu bên trong file AppImage. Mình phát hiện một ảnh SquashFS được chế tạo riêng có thể khiến squishy tạo hoặc ghi đè file ở bất cứ đâu mà người giải nén có quyền ghi. Lỗi đã được sửa trong bản 0.5.4; ai đang dùng nên cập nhật.</p>
+            <dl class="facts" aria-label="Thông tin lỗ hổng"><div><dt>Mã thông báo</dt><dd>GHSA-x96p-2xv3-8263 (đã yêu cầu CVE, chưa có số)</dd></div><div><dt>Ảnh hưởng</dt><dd>squishy 0.5.3 · squishy-cli 0.2.2 – 0.5.3</dd></div><div><dt>Loại lỗi</dt><dd>CWE-22 (path traversal) · CWE-59 (đi theo symlink)</dd></div><div><dt>CVSS 3.1</dt><dd>AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L</dd></div></dl>
+
+            <h2><span class="idx mono">01</span><i class="fa-solid fa-bug"></i> Lỗi xảy ra thế nào</h2>
+            <p>Trên hệ thống file thông thường, một thư mục không thể có hai mục cùng tên. Nhưng ảnh SquashFS chỉ là dữ liệu, người tạo ra nó muốn ghi gì cũng được. Thư viện đọc ảnh mà squishy dùng (backhand) không từ chối trường hợp trùng tên này.</p>
+            <figure class="flow" aria-label="Một ảnh SquashFS có hai mục trùng tên khiến squishy ghi file ra ngoài thư mục giải nén. Nguyên nhân, kết quả kiểm tra và bản vá.">
+                <div class="node img"><small>Trong ảnh</small><b class="mono">image.squashfs</b><code><em>a</em> → ../../victim</code><span>symlink</span><code><em>a</em>/pwned.txt</code><span>file</span></div>
+                <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+                <div class="node out"><small>Thư mục giải nén</small><b class="mono">output/</b><code><em>a</em> → ../../victim</code><span>symlink được tạo trước</span></div>
+                <div class="arrow hot"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>đi theo symlink</span></div>
+                <div class="node vic"><small>Bên ngoài</small><b class="mono">victim/</b><code>pwned.txt</code><span>file rơi ra đây</span></div>
+            </figure>
+            <ol><li>squishy tạo symlink <code>a</code> trỏ ra ngoài thư mục giải nén.</li><li>squishy tạo thư mục <code>a</code>. Đường dẫn đã tồn tại và, qua symlink, đúng là một thư mục, nên không có lỗi nào được báo.</li><li>squishy ghi <code>a/pwned.txt</code>. Hệ điều hành đi theo symlink và file nằm ở bên ngoài.</li></ol>
+            <p>Trường hợp thứ hai còn ngắn hơn: symlink <code>a</code> trỏ thẳng tới một file, theo sau là file thường cũng tên <code>a</code>. Nội dung ghi đè lên file đích. Đây là cùng kiểu lỗi với CVE-2021-41072 trong squashfs-tools.</p>
+
+            <h2><span class="idx mono">02</span><i class="fa-solid fa-code"></i> Đoạn mã có lỗi</h2>
+            <p>Rút gọn từ hàm <code>SquashFS::extract</code> của bản 0.5.3:</p>
+            <div class="codebox"><button class="copy-btn" type="button" data-copy-code data-done="Đã copy" aria-label="Copy" title="Copy"><i class="fa-regular fa-copy"></i></button><pre class="mono" tabindex="0"><code>let path = dest.join(relative);
+
+match &amp;node.inner {
+    InnerNode::File(file) =&gt; {
+        fs::create_dir_all(parent)?;          // đi theo symlink có sẵn
+        let mut out = File::create(&amp;path)?;   // cũng đi theo symlink
+        std::io::copy(&amp;mut source, &amp;mut out)?;
+    }
+    InnerNode::Symlink(link) =&gt; {
+        symlink(&amp;link.link, &amp;path)?;          // đích do ảnh quyết định
+    }
+    // ...
+}</code></pre></div>
+            <p>Đường dẫn được ghép đúng và nhìn vào thì luôn nằm trong thư mục đích. Cái thiếu là bước kiểm tra xem trên đường đi đã có symlink chưa, và bước từ chối tên trùng. Lệnh <code>squishy unsquashfs --write</code> có vòng lặp giải nén riêng và mắc cùng lỗi.</p>
+
+            <h2><span class="idx mono">03</span><i class="fa-solid fa-chart-simple"></i> Kết quả đo</h2>
+            <p>Mình chạy mỗi trường hợp 20 lần bằng file chạy chính thức của dự án. Mẫu đối chứng có một symlink và một thư mục <b>khác tên</b>.</p>
+            <div class="table-scroll" tabindex="0"><table class="runs"><thead><tr><th scope="col">Trường hợp</th><th scope="col">Bản phát hành v0.5.3</th><th scope="col">Bản 0.5.4</th></tr></thead><tbody><tr><th scope="row">Đối chứng</th><td class="ok"><b class="mono">0/20</b> <span>ghi ra ngoài</span><i class="bar" style="--v:0%"></i></td><td class="ok"><b class="mono">0/20</b> <span>ghi ra ngoài</span><i class="bar" style="--v:0%"></i></td></tr><tr><th scope="row">Symlink + thư mục trùng tên</th><td class="bad"><b class="mono">7/20</b> <span>ghi ra ngoài</span><i class="bar" style="--v:35%"></i></td><td class="ok"><b class="mono">20/20</b> <span>bị từ chối</span><i class="bar" style="--v:100%"></i></td></tr><tr><th scope="row">Symlink + file trùng tên</th><td class="bad"><b class="mono">16/20</b> <span>ghi ra ngoài</span><i class="bar" style="--v:80%"></i></td><td class="ok"><b class="mono">20/20</b> <span>bị từ chối</span><i class="bar" style="--v:100%"></i></td></tr></tbody></table></div>
+            <p>Bản cũ không ghi ra ngoài ở mọi lần chạy vì công cụ giải nén nhiều mục song song, thứ tự thay đổi theo từng lần. Kẻ tấn công chỉ cần trúng một lần. Trong báo cáo gốc mình chạy bản debug và cả hai trường hợp đều là 20/20. Mã tái hiện đầy đủ nằm trong thông báo gốc.</p>
+
+            <h2><span class="idx mono">04</span><i class="fa-solid fa-triangle-exclamation"></i> Mức độ ảnh hưởng</h2>
+            <ul><li>Nạn nhân phải tự giải nén một ảnh không đáng tin, ví dụ để xem bên trong một AppImage lạ mà không chạy nó.</li><li>File được ghi với quyền của người giải nén. Ghi đè file như <code>~/.bashrc</code> có thể dẫn tới chạy mã, nhưng mình chỉ kiểm tra việc ghi file, chưa thử bước chạy mã.</li><li>Mình không tìm thấy dự án bên thứ ba nào gọi <code>SquashFS::extract</code>. Người dùng nổi bật là soar không gọi hàm này.</li></ul>
+            <p>Rust chặn được nhiều lỗi bộ nhớ, nhưng đây là lỗi logic: với trình biên dịch, mọi thao tác ở trên đều hợp lệ.</p>
+
+            <h2><span class="idx mono">05</span><i class="fa-solid fa-screwdriver-wrench"></i> Bản vá 0.5.4</h2>
+            <ul><li>Từ chối ảnh có đường dẫn trùng hoặc chứa <code>..</code> trước khi ghi bất cứ thứ gì.</li><li>Tạo symlink sau tất cả các mục khác.</li><li>Không đi theo symlink có sẵn bên dưới thư mục đích.</li></ul>
+            <p>Khi rà soát, người bảo trì còn tìm ra lỗi tương tự ở lệnh <code>dwarfs-extract --write</code>, xác nhận các bản CLI từ 0.2.2 cũng bị ảnh hưởng, và sửa thêm một số lỗi làm sập chương trình khi mở ảnh hỏng. Phần đó là công của họ, không phải của mình.</p>
+
+            <h2><span class="idx mono">06</span><i class="fa-solid fa-clock-rotate-left"></i> Dòng thời gian</h2>
+            <ol class="timeline"><li><div class="t-head"><b class="mono">30/12/2026</b></div><p>Mình báo lỗi riêng tư qua GitHub. Bản sửa đầu tiên vào mã nguồn ngay trong ngày.</p></li><li><div class="t-head"><b class="mono">31/12/2026</b></div><p>Người bảo trì xác nhận, yêu cầu cấp số CVE, phát hành 0.5.4 và công bố thông báo.</p></li></ol>
+            <p>Cảm ơn QaidVoid, người bảo trì squishy, đã xử lý rất nhanh và kỹ.</p>
+
+            <h2><span class="idx mono">07</span><i class="fa-solid fa-circle-check"></i> Nên làm gì</h2>
+            <ol><li>Cập nhật squishy và squishy-cli lên 0.5.4 trở lên.</li><li>Đừng giải nén ảnh đĩa hay file nén lạ bằng tài khoản quản trị. Hãy làm trong container hoặc máy ảo.</li><li>Nếu bạn viết công cụ giải nén: từ chối đường dẫn trùng, tạo symlink sau cùng, và không bao giờ ghi qua symlink có sẵn.</li></ol>
+
+            <p class="post-note">Mình có dùng AI hỗ trợ khi tìm lỗi và soạn bài. Các con số trong bảng là từ những lần chạy thật.</p>
+            <div class="hero-actions"><a class="btn btn-sm" href="/#research"><i class="fa-solid fa-flask"></i> Về mục nghiên cứu</a><a class="btn btn-sm" href="/blog/"><i class="fa-solid fa-pen-nib"></i> Tất cả bài viết</a></div>
+        </article>
+    </main>
+
+    <footer class="site-footer mono">
+        <span>© 2026 <a href="https://github.com/reikageisme" target="_blank" rel="noopener">ReiKage</a></span>
+        <span class="sep">//</span>
+        <a href="https://acecyber.id.vn" target="_blank" rel="noopener">ACE Cyber Security</a>
+        <span class="sep">//</span>
+        <span>tự host trên homelab Proxmox</span> <i class="fa-solid fa-server"></i>
+    </footer>
+
+    <script src="/blog/blog.js?v=1"></script>
+</body>
+</html>

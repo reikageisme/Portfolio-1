@@ -77,6 +77,14 @@
       }
     },
     {
+      "value": "1",
+      "label": {
+        "vi": "lỗ hổng công bố",
+        "en": "public advisory",
+        "ru": "уязвимость"
+      }
+    },
+    {
       "value": "9",
       "label": {
         "vi": "dự án",
@@ -155,54 +163,301 @@
   ],
   "research": [
     {
-      "title": "Sponge Patch",
+      "title": "Do Resource-Exhaustion Attacks Through NMS Really Slow a Detector?",
       "subtitle": {
-        "vi": "Tấn công cạn kiệt tài nguyên qua NMS & hậu xử lý mask",
-        "en": "Resource-exhaustion attacks through NMS & mask post-processing",
-        "ru": "Атаки на исчерпание ресурсов через NMS и постобработку масок"
+        "vi": "A Pinned-Core CPU Measurement Study — tấn công làm cạn tài nguyên qua NMS có thật sự làm chậm bộ phát hiện?",
+        "en": "A Pinned-Core CPU Measurement Study",
+        "ru": "A Pinned-Core CPU Measurement Study — действительно ли атаки через NMS замедляют детектор?"
       },
       "status": {
-        "vi": "NCKH · HUTECH · 2026",
-        "en": "Undergrad research · HUTECH · 2026",
-        "ru": "Студенческое исследование · HUTECH · 2026"
+        "vi": "Đã nộp · Microprocessors and Microsystems · đang chờ review",
+        "en": "Submitted · Microprocessors and Microsystems · under review",
+        "ru": "Подана · Microprocessors and Microsystems · на рецензии"
       },
-      "state": "done",
+      "state": "review",
       "url": "https://github.com/reikageisme/Sponge-patch-nms",
+      "doi": "10.5281/zenodo.25413590",
       "desc": {
-        "vi": "Patch đối kháng không làm sai nhãn mà bơm số đối tượng trước NMS, kéo dài thời gian xử lý mỗi khung hình cho tới khi hệ thống thời gian thực lỡ hạn. Thí nghiệm đăng ký trước, mọi con số truy được về dữ liệu thô.",
-        "en": "An adversarial patch that doesn't flip labels but inflates objects before NMS, stretching per-frame latency until real-time systems miss deadlines. Pre-registered experiments; every number traces back to raw logs.",
-        "ru": "Состязательный патч не меняет метки, а раздувает число объектов до NMS и растягивает обработку каждого кадра, пока система реального времени не начнёт пропускать дедлайны. Эксперименты зарегистрированы заранее, каждое число прослеживается до сырых логов."
+        "vi": "Bài báo khoa học đầu tay (tác giả chính). Đo trên CPU khoá tần số, ghim lõi, có đối chứng dương và ngưỡng nhiễu A/A để trả lời: số ứng viên trước NMS (Nτ) có thật sự quyết định độ trễ không? Câu trả lời: không — và Sponge Patch của nhóm cũng không làm tăng Nτ.",
+        "en": "My first journal paper (first author). Measured on a frequency-locked, core-pinned CPU with a positive control and an A/A noise floor to ask: does the pre-NMS candidate count (Nτ) really decide latency? Answer: no — and our own Sponge Patch does not raise Nτ.",
+        "ru": "Моя первая журнальная статья (первый автор). Измерения на CPU с зафиксированной частотой и закреплённым ядром, с положительным контролем и порогом шума A/A: определяет ли число кандидатов до NMS (Nτ) задержку? Ответ: нет — и наш Sponge Patch не увеличивает Nτ."
       },
       "metrics": [
         {
-          "value": "4.2×",
+          "value": "2136×",
           "label": {
-            "vi": "chậm hơn · CPU",
-            "en": "slower · CPU",
-            "ru": "медленнее · CPU"
+            "vi": "chênh chi phí NMS",
+            "en": "NMS cost spread",
+            "ru": "разброс стоимости NMS"
           }
         },
         {
-          "value": "2.0×",
+          "value": "7–10 ms",
           "label": {
-            "vi": "chậm hơn · GPU",
-            "en": "slower · GPU",
-            "ru": "медленнее · GPU"
+            "vi": "thêm mỗi khung hình",
+            "en": "added per frame",
+            "ru": "добавка на кадр"
           }
         },
         {
-          "value": "−47%",
+          "value": "1.67 ms",
           "label": {
-            "vi": "độ trễ nhờ phòng thủ",
-            "en": "latency w/ defense",
-            "ru": "задержки с защитой"
+            "vi": "ngưỡng gây hại",
+            "en": "harm threshold",
+            "ru": "порог вреда"
           }
         }
       ],
       "tags": [
-        "YOLOv8-seg",
         "NMS",
-        "Availability"
+        "YOLO",
+        "DoS",
+        "Measurement"
+      ],
+      "paper": {
+        "venue": "Microprocessors and Microsystems (Elsevier)",
+        "type": "Research Paper",
+        "submitted": "2026-12-19",
+        "authors": [
+          {
+            "name": "Tuan Anh Pham",
+            "aff": "HUTECH",
+            "me": true
+          },
+          {
+            "name": "Quoc Bao Mai",
+            "aff": "HUTECH"
+          },
+          {
+            "name": "Phuong Nam Dinh",
+            "aff": "HUTECH",
+            "corresponding": true
+          }
+        ],
+        "keywords": [
+          "Denial-of-Service",
+          "Resource exhaustion",
+          "Non-Maximum Suppression",
+          "Object detection",
+          "Performance evaluation",
+          "System availability"
+        ],
+        "abstract": "Resource-exhaustion attacks on object detectors maximize the number of candidates entering non-maximum suppression (NMS), Nτ, as a proxy for latency. We test when this proxy holds on a frequency-locked CPU (FP32), with a positive control that sets Nτ, an A/A noise floor and a harm threshold of 1.67 ms (5% of a 30 FPS frame). Three results stand out. First, Nτ does not fix NMS cost: from 10² to 10⁴ candidates it rises 3.60- to 2136-fold by implementation and geometry, a top-300 cap cuts it 3.41- to 974-fold, and putting 10⁴ disjoint candidates in one class slows the class-batched kernel 17-fold. Second, detectable is not harmful: on YOLOv8n, versus 10 candidates, end-to-end time rises detectably from 30 candidates (loop-based NMS) or 100 to 1000 (library kernels), but becomes harmful only from 30 to 50 or 300 to 3000. Third, the allocator can hide a real effect: page faults on clean inputs masked two adaptive whole-image attacks on YOLOv5s; with fixed allocator thresholds (preregistered, 50 images) the attacks added 7.1 to 10.0 ms per frame and 14 to 19 ms at the 99th percentile, mostly in NMS, or 2.6 to 3.7% of a single-core frame; with five cores the forward pass is 2.8-fold faster while the added time is unchanged, so the relative increase reaches 7.5 to 10.8%. Our gray-box genetic Sponge Patch does not raise Nτ. Latency claims need a calibrated Nτ, an allocator-controlled comparison and a stated per-frame budget.",
+        "tldr": {
+          "vi": "Nhiều nghiên cứu tấn công DoS lên bộ phát hiện YOLO giả định: cứ bơm thật nhiều hộp ứng viên vào NMS (tăng Nτ) là mô hình sẽ chậm. Bài này đo lại giả định đó một cách nghiêm ngặt — CPU khoá tần số, ghim một lõi, đăng ký trước thí nghiệm, có đối chứng dương đặt Nτ tuỳ ý và ngưỡng nhiễu A/A. Kết quả: Nτ một mình không quyết định chi phí NMS; tăng đo được chưa chắc đã gây hại; và bộ cấp phát bộ nhớ có thể che mất một hiệu ứng có thật.",
+          "en": "Many DoS attacks on YOLO detectors assume that pushing more candidate boxes into NMS (raising Nτ) slows the model down. This paper re-measures that assumption rigorously — frequency-locked CPU, one pinned core, preregistered sessions, a positive control that sets Nτ directly and an A/A noise floor. Result: Nτ alone does not fix NMS cost; a detectable rise is not necessarily harmful; and the memory allocator can hide a real effect.",
+          "ru": "Многие DoS-атаки на детекторы YOLO исходят из того, что если подать в NMS больше кандидатов (увеличить Nτ), модель замедлится. Статья строго перепроверяет это предположение: CPU с фиксированной частотой, одно закреплённое ядро, предрегистрация, положительный контроль, задающий Nτ напрямую, и порог шума A/A. Итог: одно Nτ не определяет стоимость NMS; заметное замедление ещё не значит вредное; а аллокатор памяти может скрыть реальный эффект."
+        },
+        "findings": [
+          {
+            "value": "3.6–2136×",
+            "title": {
+              "vi": "Nτ không quyết định chi phí NMS",
+              "en": "Nτ does not fix NMS cost",
+              "ru": "Nτ не определяет стоимость NMS"
+            },
+            "text": {
+              "vi": "Từ 10² lên 10⁴ ứng viên, thời gian NMS tăng từ 3,6 đến 2136 lần tuỳ cài đặt và hình học hộp. Giới hạn top-300 cắt 3,41–974 lần; dồn 10⁴ ứng viên rời nhau vào một lớp làm kernel theo lớp chậm 17 lần.",
+              "en": "From 10² to 10⁴ candidates NMS time rises 3.6- to 2136-fold depending on implementation and box geometry. A top-300 cap cuts it 3.41- to 974-fold; 10⁴ disjoint candidates in one class slow the class-batched kernel 17-fold.",
+              "ru": "От 10² до 10⁴ кандидатов время NMS растёт в 3,6–2136 раз в зависимости от реализации и геометрии рамок. Ограничение top-300 сокращает его в 3,41–974 раза; 10⁴ непересекающихся кандидатов в одном классе замедляют пакетное ядро в 17 раз."
+            }
+          },
+          {
+            "value": "30 → 3000",
+            "title": {
+              "vi": "Đo được ≠ gây hại",
+              "en": "Detectable is not harmful",
+              "ru": "Заметно ≠ вредно"
+            },
+            "text": {
+              "vi": "Trên YOLOv8n, độ trễ toàn trình tăng đo được từ 30 ứng viên (NMS dạng vòng lặp) hoặc 100–1000 (kernel thư viện), nhưng chỉ vượt ngưỡng gây hại 1,67 ms (5% khung 30 FPS) từ 30–50 hoặc 300–3000.",
+              "en": "On YOLOv8n end-to-end time rises detectably from 30 candidates (loop-based NMS) or 100–1000 (library kernels), but crosses the 1.67 ms harm threshold (5% of a 30 FPS frame) only from 30–50 or 300–3000.",
+              "ru": "На YOLOv8n задержка заметно растёт с 30 кандидатов (NMS в цикле) или 100–1000 (библиотечные ядра), но порог вреда 1,67 мс (5% кадра при 30 FPS) превышается лишь с 30–50 или 300–3000."
+            }
+          },
+          {
+            "value": "7.1–10 ms",
+            "title": {
+              "vi": "Bộ cấp phát che mất hiệu ứng",
+              "en": "The allocator can hide the effect",
+              "ru": "Аллокатор может скрыть эффект"
+            },
+            "text": {
+              "vi": "Page fault trên ảnh sạch đã che hai tấn công toàn ảnh trên YOLOv5s. Cố định ngưỡng glibc thì tấn công thêm 7,1–10 ms mỗi khung (14–19 ms ở p99), chủ yếu ở NMS: 2,6–3,7% khung đơn lõi, 7,5–10,8% với 5 lõi.",
+              "en": "Page faults on clean inputs masked two whole-image attacks on YOLOv5s. With fixed glibc thresholds the attacks add 7.1–10 ms per frame (14–19 ms at p99), mostly in NMS: 2.6–3.7% of a single-core frame, 7.5–10.8% with five cores.",
+              "ru": "Page faults на чистых входах скрывали две атаки на всё изображение для YOLOv5s. С фиксированными порогами glibc атаки добавляют 7,1–10 мс на кадр (14–19 мс на p99), в основном в NMS: 2,6–3,7% кадра на одном ядре, 7,5–10,8% на пяти."
+            }
+          },
+          {
+            "value": "Nτ = ↔",
+            "title": {
+              "vi": "Kết quả âm được công bố",
+              "en": "A negative result, reported",
+              "ru": "Отрицательный результат — опубликован"
+            },
+            "text": {
+              "vi": "Sponge Patch (patch hộp xám, tối ưu bằng giải thuật di truyền) của nhóm không làm tăng Nτ trên YOLOv8n. Thay vì công bố thêm một tấn công, bài báo nghiên cứu chính giả định mà cả dòng tấn công này dựa vào.",
+              "en": "Our gray-box, genetic-algorithm Sponge Patch does not raise Nτ on YOLOv8n. Instead of reporting one more attack, the paper studies the proxy the whole line of attacks relies on.",
+              "ru": "Наш Sponge Patch (серый ящик, генетический алгоритм) не увеличивает Nτ на YOLOv8n. Вместо ещё одной атаки статья изучает само допущение, на котором держится всё это направление."
+            }
+          }
+        ],
+        "questions": [
+          "RQ1 — When the candidates are controlled, how does NMS latency depend on Nτ between 10² and 10⁴ candidates?",
+          "RQ2 — How much do the NMS implementation, the box geometry and the top-k cap change that dependence?",
+          "RQ3 — How many candidates are needed for end-to-end latency to rise above the noise floor, and do real attacks reach it?",
+          "RQ4 — How accurate is a predictor based on Nτ alone, for NMS time and for end-to-end time?"
+        ],
+        "setup": [
+          "AMD Ryzen 5 5500 (Zen 3) · 3.6 GHz locked · boost off",
+          "1 pinned logical CPU · SMT sibling offline · FP32",
+          "YOLOv8n · YOLOv5s · 4 NMS implementations",
+          "Preregistered sessions · A/A noise floor · bootstrap 95% CI",
+          "Arm cross-check: Raspberry Pi 3B @ 600 MHz"
+        ],
+        "figures": [
+          {
+            "src": "paper/fig1_pipeline.png",
+            "cap": {
+              "vi": "Pipeline được đo và đối chứng dương thay đầu ra bằng tập ứng viên tổng hợp.",
+              "en": "The measured pipeline; the positive control replaces the decoded output with a synthetic candidate set.",
+              "ru": "Измеряемый конвейер; положительный контроль заменяет выход синтетическим набором кандидатов."
+            }
+          },
+          {
+            "src": "paper/fig2_dose_response.png",
+            "cap": {
+              "vi": "Độ trễ NMS theo Nτ: 4 cài đặt × 3 hình học hộp (trục log).",
+              "en": "NMS latency against Nτ for four implementations and three box geometries (log axes).",
+              "ru": "Задержка NMS от Nτ: четыре реализации и три геометрии (логарифмические оси)."
+            }
+          },
+          {
+            "src": "paper/fig4_pipeline_nstar.png",
+            "cap": {
+              "vi": "Thời gian toàn trình tăng thêm khi bơm ứng viên rời nhau, so với ngưỡng đo được và ngưỡng gây hại.",
+              "en": "Added end-to-end time when disjoint candidates are injected, against the detectable and harm thresholds.",
+              "ru": "Дополнительное время при внедрении непересекающихся кандидатов относительно порогов заметности и вреда."
+            }
+          },
+          {
+            "src": "paper/fig6_patch_effects.png",
+            "cap": {
+              "vi": "Tỉ lệ ảnh có patch / ảnh sạch: Nτ, thời gian NMS và toàn trình.",
+              "en": "Patched-to-clean ratios for Nτ, NMS time and end-to-end time.",
+              "ru": "Отношение с патчем / без: Nτ, время NMS и полная задержка."
+            }
+          },
+          {
+            "src": "paper/fig9_attacks.png",
+            "cap": {
+              "vi": "Tấn công toàn ảnh trên YOLOv5s: bộ cấp phát mặc định vs ngưỡng glibc cố định.",
+              "en": "Whole-image attacks on YOLOv5s: default allocator vs fixed glibc thresholds.",
+              "ru": "Атаки на всё изображение (YOLOv5s): аллокатор по умолчанию и фиксированные пороги glibc."
+            }
+          },
+          {
+            "src": "paper/fig3_pred_vs_measured.png",
+            "cap": {
+              "vi": "NMS đo thực tế so với dự đoán chỉ từ Nτ (xanh: ảnh sạch, đỏ: có patch).",
+              "en": "Measured NMS latency vs the prediction from Nτ alone (blue: clean, red: patched).",
+              "ru": "Измеренная задержка NMS против прогноза только по Nτ (синие — чистые, красные — с патчем)."
+            }
+          },
+          {
+            "src": "paper/fig12_geometry_map.png",
+            "cap": {
+              "vi": "Tập ứng viên của tấn công thật đặt lên bản đồ đối chứng dương.",
+              "en": "Real attack candidate sets placed on the positive-control map.",
+              "ru": "Наборы кандидатов реальных атак на карте положительного контроля."
+            }
+          },
+          {
+            "src": "paper/fig11_threads.png",
+            "cap": {
+              "vi": "Mở rộng theo số luồng: phần thời gian thêm không đổi, tỉ lệ tương đối tăng.",
+              "en": "Thread scaling: the added time stays the same while the relative increase grows.",
+              "ru": "Масштабирование по потокам: добавленное время не меняется, относительный рост увеличивается."
+            }
+          },
+          {
+            "src": "paper/fig10_pi3b.png",
+            "cap": {
+              "vi": "Kiểm tra chéo trên Raspberry Pi 3B (600 MHz), nơi hậu xử lý chiếm ưu thế.",
+              "en": "Cross-check on a Raspberry Pi 3B (600 MHz), where post-processing dominates.",
+              "ru": "Перекрёстная проверка на Raspberry Pi 3B (600 МГц), где доминирует постобработка."
+            }
+          }
+        ],
+        "links": [
+          {
+            "label": "DOI · Code & data (Zenodo)",
+            "url": "https://doi.org/10.5281/zenodo.25413590",
+            "icon": "fa-solid fa-database"
+          },
+          {
+            "label": "GitHub · v1.0-submission",
+            "url": "https://github.com/reikageisme/Sponge-patch-nms/tree/v1.0-submission",
+            "icon": "fa-brands fa-github"
+          }
+        ],
+        "bibtex": "@software{pham2026nms_code,\n  author    = {Pham, Tuan Anh and Mai, Quoc Bao and Dinh, Phuong Nam},\n  title     = {Code and data for: Do Resource-Exhaustion Attacks Through NMS Really Slow a Detector? A Pinned-Core CPU Measurement Study},\n  year      = {2026},\n  version   = {v1.0-submission},\n  publisher = {Zenodo},\n  doi       = {10.5281/zenodo.25413590},\n  url       = {https://doi.org/10.5281/zenodo.25413590}\n}"
+      }
+    },
+    {
+      "title": {
+        "vi": "squishy: ghi file ra ngoài thư mục giải nén",
+        "en": "squishy: file write outside the extraction directory",
+        "ru": "squishy: запись файлов за пределы каталога распаковки"
+      },
+      "subtitle": {
+        "vi": "GHSA-x96p-2xv3-8263 · thư viện Rust đọc SquashFS / AppImage",
+        "en": "GHSA-x96p-2xv3-8263 · Rust library for SquashFS / AppImage",
+        "ru": "GHSA-x96p-2xv3-8263 · Rust-библиотека для SquashFS / AppImage"
+      },
+      "status": {
+        "vi": "Lỗ hổng · 31/12/2026",
+        "en": "Vulnerability · 31 Dec 2026",
+        "ru": "Уязвимость · 31.12.2026"
+      },
+      "state": "advisory",
+      "url": "https://github.com/pkgforge/squishy/security/advisories/GHSA-x96p-2xv3-8263",
+      "post": "/blog/squishy-squashfs/",
+      "desc": {
+        "vi": "Ảnh SquashFS có hai mục trùng tên khiến squishy ghi file qua symlink, ra ngoài thư mục giải nén. Mình tìm ra và báo riêng cho người bảo trì; bản vá 0.5.4 ra mắt hôm sau.",
+        "en": "A SquashFS image with two entries of the same name made squishy write through a symlink, outside the extraction directory. I found it and reported it privately; the 0.5.4 fix shipped the next day.",
+        "ru": "Образ SquashFS с двумя одноимёнными записями заставлял squishy писать через симлинк за пределы каталога распаковки. Я нашёл ошибку и сообщил о ней конфиденциально; исправление 0.5.4 вышло на следующий день."
+      },
+      "metrics": [
+        {
+          "value": "6.1",
+          "label": {
+            "vi": "CVSS · trung bình",
+            "en": "CVSS · medium",
+            "ru": "CVSS · средний"
+          }
+        },
+        {
+          "value": "0.5.4",
+          "label": {
+            "vi": "bản đã vá",
+            "en": "fixed version",
+            "ru": "исправлено в"
+          }
+        },
+        {
+          "value": "CWE-59",
+          "label": {
+            "vi": "đi theo symlink",
+            "en": "link following",
+            "ru": "переход по ссылке"
+          }
+        }
+      ],
+      "tags": [
+        "Rust",
+        "SquashFS",
+        "Path Traversal"
       ]
     },
     {
@@ -549,9 +804,9 @@
         "ru": "2025 — сейчас"
       },
       "desc": {
-        "vi": "Bảo mật AI: tấn công đối kháng lên thị giác máy tính, SLM cho an ninh mạng.",
-        "en": "AI security: adversarial attacks on computer vision, SLMs for cybersecurity.",
-        "ru": "Безопасность ИИ: состязательные атаки на компьютерное зрение, SLM для кибербезопасности."
+        "vi": "Bảo mật AI: bài báo về tấn công DoS qua NMS (đã nộp, đang review), tấn công đối kháng vật lý, SLM cho an ninh mạng.",
+        "en": "AI security: a paper on NMS resource-exhaustion attacks (submitted, under review), physical adversarial attacks, SLMs for security.",
+        "ru": "Безопасность ИИ: статья об атаках на NMS (подана, на рецензии), физические состязательные атаки, SLM для кибербезопасности."
       }
     },
     {
@@ -708,6 +963,47 @@
       "icon": "fa-solid fa-wallet",
       "holder": "Phạm Tuấn Anh",
       "account": "0399737867"
+    }
+  ],
+  "awards": [
+    {
+      "title": {
+        "vi": "Giải Khuyến khích — Diễn tập bảo đảm an ninh mạng TP. Đồng Nai 2026",
+        "en": "Consolation Prize — Đồng Nai City Cybersecurity Drill 2026",
+        "ru": "Поощрительный приз — киберучения г. Донгнай 2026"
+      },
+      "detail": {
+        "vi": "Đội RedTeam · ĐH Công nghệ TP.HCM (HUTECH) · QĐ 06/QĐ-BTC, 16/10/2026",
+        "en": "RedTeam · HUTECH University · Decision 06/QĐ-BTC, 16 Oct 2026",
+        "ru": "Команда RedTeam · университет HUTECH · решение 06/QĐ-BTC, 16.10.2026"
+      },
+      "issuer": {
+        "vi": "Ban tổ chức diễn tập · Công an TP. Đồng Nai",
+        "en": "Drill organizing committee · Đồng Nai City Police",
+        "ru": "Оргкомитет учений · полиция г. Донгнай"
+      },
+      "pdf": "docs/dien-tap-anm-dong-nai-2026.pdf",
+      "thumb": "docs/dien-tap-anm-dong-nai-2026.jpg",
+      "highlight": true
+    },
+    {
+      "title": {
+        "vi": "Diễn tập thực chiến bảo đảm an ninh mạng TP.HCM 2026",
+        "en": "Ho Chi Minh City Live-Fire Cybersecurity Drill 2026",
+        "ru": "Боевые киберучения Хошимина 2026"
+      },
+      "detail": {
+        "vi": "Tham gia cùng HUTECH · 24–28/09/2026",
+        "en": "Participated with HUTECH · 24–28 Sep 2026",
+        "ru": "Участие в составе HUTECH · 24–28.09.2026"
+      },
+      "issuer": {
+        "vi": "Công an TP. Hồ Chí Minh",
+        "en": "Ho Chi Minh City Police",
+        "ru": "Полиция Хошимина"
+      },
+      "pdf": "docs/dien-tap-anm-tphcm-2026.pdf",
+      "thumb": "docs/dien-tap-anm-tphcm-2026.jpg"
     }
   ]
 }

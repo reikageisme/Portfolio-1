@@ -19,35 +19,44 @@
   const UI = {
     vi: {
       about: 'Về tôi', socials: 'Kết nối', contact: 'Liên hệ', skills: 'Kỹ năng', journey: 'Hành trình',
-      research: 'Nghiên cứu', researchLead: 'Trọng tâm: bảo mật AI — mô hình thị giác và mô hình ngôn ngữ bị tấn công như thế nào, và phòng thủ ra sao.',
+      research: 'Nghiên cứu', researchLead: 'Trọng tâm: bảo mật AI — mô hình thị giác và mô hình ngôn ngữ bị tấn công như thế nào, và phòng thủ ra sao. Bên cạnh đó là tìm và báo lỗ hổng trong phần mềm mã nguồn mở.',
       projects: 'Dự án', ctf: 'CTF (cùng team 6h4T 9pT pR0)', certs: 'Chứng chỉ & thành tích', donate: 'Mời mình ly cà phê',
       navAbout: 'Giới thiệu', navResearch: 'Nghiên cứu', navProjects: 'Dự án', navContact: 'Liên hệ',
       ctaContact: 'Liên hệ hợp tác', ctaResearch: 'Xem nghiên cứu',
       enter: 'Nhấn để vào', introHint: 'có nhạc nền · bật loa lên nhé', introTag: 'Security Researcher · Founder @ ACE Cyber Security',
       footer: 'tự host trên homelab Proxmox', email: 'Email', phone: 'Điện thoại', location: 'Vị trí', school: 'Trường',
       copied: 'Đã copy', copy: 'Copy', readPaper: 'Mã nguồn & dữ liệu →', visit: 'Truy cập',
+      readSummary: 'Đọc tóm tắt paper', readPost: 'Đọc bài phân tích', readAdvisory: 'Thông báo gốc →', viewPdf: 'Xem bản scan PDF', submittedOn: 'Nộp ngày', cite: 'Trích dẫn',
+      keyFindings: 'Kết quả chính', figures: 'Hình & dữ liệu', questions: 'Câu hỏi nghiên cứu', setup: 'Thiết lập đo',
+      abstractNote: '(bản gốc tiếng Anh)', awards: 'Diễn tập an ninh mạng', close: 'Đóng',
       verify: 'Xem chứng chỉ', holder: 'Chủ tài khoản', loadErr: 'Không tải được dữ liệu hồ sơ.'
     },
     en: {
       about: 'About me', socials: 'Connect', contact: 'Contact', skills: 'Skills', journey: 'Journey',
-      research: 'Research', researchLead: 'Focus: AI security — how vision and language models get attacked, and how to defend them.',
+      research: 'Research', researchLead: 'Focus: AI security — how vision and language models get attacked, and how to defend them. I also find and report vulnerabilities in open-source software.',
       projects: 'Projects', ctf: 'CTF (with team 6h4T 9pT pR0)', certs: 'Certifications & awards', donate: 'Buy me a coffee',
       navAbout: 'About', navResearch: 'Research', navProjects: 'Projects', navContact: 'Contact',
       ctaContact: 'Work with me', ctaResearch: 'See research',
       enter: 'Click to enter', introHint: 'background music · turn your sound on', introTag: 'Security Researcher · Founder @ ACE Cyber Security',
       footer: 'self-hosted on a Proxmox homelab', email: 'Email', phone: 'Phone', location: 'Location', school: 'School',
       copied: 'Copied', copy: 'Copy', readPaper: 'Code & data →', visit: 'Visit',
+      readSummary: 'Read the paper summary', readPost: 'Read the write-up', readAdvisory: 'Advisory →', viewPdf: 'View scanned PDF', submittedOn: 'Submitted', cite: 'Cite',
+      keyFindings: 'Key findings', figures: 'Figures & data', questions: 'Research questions', setup: 'Measurement setup',
+      abstractNote: '(original)', awards: 'Cybersecurity drills', close: 'Close',
       verify: 'View certificate', holder: 'Account holder', loadErr: 'Could not load profile data.'
     },
     ru: {
       about: 'Обо мне', socials: 'Связь', contact: 'Контакты', skills: 'Навыки', journey: 'Путь',
-      research: 'Исследования', researchLead: 'Фокус: безопасность ИИ — как атакуют модели компьютерного зрения и языковые модели и как их защищать.',
+      research: 'Исследования', researchLead: 'Фокус: безопасность ИИ — как атакуют модели компьютерного зрения и языковые модели и как их защищать. Также ищу уязвимости в открытом ПО и сообщаю о них.',
       projects: 'Проекты', ctf: 'CTF (с командой 6h4T 9pT pR0)', certs: 'Сертификаты и достижения', donate: 'Угостить кофе',
       navAbout: 'Обо мне', navResearch: 'Исследования', navProjects: 'Проекты', navContact: 'Контакты',
       ctaContact: 'Связаться', ctaResearch: 'Исследования',
       enter: 'Нажмите, чтобы войти', introHint: 'фоновая музыка · включите звук', introTag: 'Исследователь безопасности · основатель ACE Cyber Security',
       footer: 'на собственном Proxmox-хоумлабе', email: 'Email', phone: 'Телефон', location: 'Город', school: 'Университет',
       copied: 'Скопировано', copy: 'Копировать', readPaper: 'Код и данные →', visit: 'Открыть',
+      readSummary: 'Краткое изложение статьи', readPost: 'Читать разбор', readAdvisory: 'Уведомление →', viewPdf: 'Открыть скан PDF', submittedOn: 'Подана', cite: 'Цитировать',
+      keyFindings: 'Главные результаты', figures: 'Рисунки и данные', questions: 'Исследовательские вопросы', setup: 'Условия измерений',
+      abstractNote: '(оригинал на английском)', awards: 'Киберучения', close: 'Закрыть',
       verify: 'Открыть сертификат', holder: 'Получатель', loadErr: 'Не удалось загрузить данные профиля.'
     }
   };
@@ -80,6 +89,7 @@
       data = null;
     }
     renderAll();
+    initPaperModal();
     initDock();
     initReveal();
     initTyped();
@@ -116,18 +126,39 @@
     const stack = (data.stack || []).map((s) => `<span>${esc(s)}</span>`).join('');
     $('#marqueeTrack').innerHTML = stack + stack; // doubled for a seamless loop
 
-    $('#researchContent').innerHTML = (data.research || []).map((r) => `
-      <article class="paper">
-        <span class="paper-state ${r.state === 'wip' ? 'wip' : ''}">${r.state === 'wip' ? '● ' : '✓ '}${esc(L(r.status))}</span>
-        <h3>${esc(r.title)}</h3>
+    const STATE_ICON = { wip: '● ', review: '⏳ ', done: '✓ ', advisory: '🛡 ' };
+    const langFile = lang === 'vi' ? '' : lang + '.html'; // blog pages: index.html (vi), en.html, ru.html
+    $('#navBlog').href = '/blog/' + langFile;
+    $('#researchContent').innerHTML = (data.research || []).map((r, i) => `
+      <article class="paper${r.paper ? ' has-paper' : ''}">
+        <span class="paper-state ${esc(r.state || 'done')}">${STATE_ICON[r.state] || '✓ '}${esc(L(r.status))}</span>
+        <h3>${esc(L(r.title))}</h3>
         <p class="paper-sub">${esc(L(r.subtitle))}</p>
         <div class="metrics">${r.metrics.map((m) => `<div class="metric"><b>${esc(m.value)}</b><span>${esc(L(m.label))}</span></div>`).join('')}</div>
         <p>${esc(L(r.desc))}</p>
+        ${r.paper ? `<button class="paper-teaser" type="button" data-open-paper="${i}" aria-label="${t('readSummary')}"><img src="${esc(r.paper.figures[0].src)}" alt="Fig. 1" loading="lazy"></button>` : ''}
+        ${r.paper ? `<div class="paper-actions">
+          <button class="btn btn-primary btn-sm" type="button" data-open-paper="${i}"><i class="fa-solid fa-book-open"></i> ${t('readSummary')}</button>
+          ${r.doi ? `<a class="btn btn-sm" href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener"><i class="fa-solid fa-database"></i> DOI</a>` : ''}
+        </div>` : ''}
+        ${r.post ? `<div class="paper-actions"><a class="btn btn-primary btn-sm" href="${esc(r.post + langFile)}"><i class="fa-solid fa-book-open"></i> ${t('readPost')}</a></div>` : ''}
         <div class="paper-foot">
           <div class="chips">${r.tags.map((tg) => `<span class="chip">${esc(tg)}</span>`).join('')}</div>
-          ${r.url ? `<a class="paper-link" href="${esc(r.url)}" target="_blank" rel="noopener">${t('readPaper')}</a>` : ''}
+          ${r.url ? `<a class="paper-link" href="${esc(r.url)}" target="_blank" rel="noopener">${t(r.state === 'advisory' ? 'readAdvisory' : 'readPaper')}</a>` : ''}
         </div>
       </article>`).join('');
+
+    $('#awardsContent').innerHTML = (data.awards || []).map((a) => `
+      <a class="award${a.highlight ? ' highlight' : ''}" href="${esc(a.pdf)}" target="_blank" rel="noopener" title="${t('viewPdf')}">
+        <img class="award-thumb" src="${esc(a.thumb)}" alt="" loading="lazy">
+        <div class="award-body">
+          <b>${a.highlight ? '<i class="fa-solid fa-medal"></i> ' : ''}${esc(L(a.title))}</b>
+          <small>${esc(L(a.detail))}</small>
+          <span class="issuer"><i class="fa-solid fa-building-shield"></i> ${esc(L(a.issuer))}</span>
+        </div>
+        <span class="award-pdf mono"><i class="fa-regular fa-file-pdf"></i> PDF</span>
+      </a>`).join('');
+    renderPaperModal();
 
     $('#socialsContent').innerHTML = data.socials.map((s) => `
       <a class="social" href="${esc(s.url)}" target="_blank" rel="noopener">
@@ -268,6 +299,7 @@
       intro.classList.add('is-leaving');
       document.body.classList.remove('is-intro');
       if (window.Music) window.Music.start(currentTheme());
+      if (window.__openPaperAfterIntro && window.__openPaper) { window.__openPaperAfterIntro = false; setTimeout(() => window.__openPaper(), 700); }
       setTimeout(() => {
         const v = intro.querySelector('video');
         if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
@@ -315,6 +347,97 @@
     };
     fmt();
     setInterval(fmt, 1000);
+  }
+
+  // ========================================================= paper modal
+  let paperIdx = -1;
+  function renderPaperModal() {
+    const dlg = $('#paperModal');
+    if (!dlg || !data) return;
+    if (paperIdx < 0) paperIdx = (data.research || []).findIndex((r) => r.paper);
+    const r = data.research[paperIdx];
+    if (!r || !r.paper) return;
+    const p = r.paper;
+    const date = new Date(p.submitted + 'T00:00:00').toLocaleDateString(LOCALES[lang], { day: 'numeric', month: 'long', year: 'numeric' });
+    $('#paperBody').innerHTML = `
+      <header class="pm-head">
+        <div class="pm-badges">
+          <span class="paper-state review">⏳ ${esc(L(r.status))}</span>
+          <span class="pm-venue mono"><i class="fa-solid fa-book"></i> ${esc(p.venue)} · ${esc(p.type)}</span>
+        </div>
+        <h2 id="paperTitle">${esc(r.title)}</h2>
+        <p class="pm-sub">${esc(L(r.subtitle).split(' — ')[0])}</p>
+        <p class="pm-authors">${p.authors.map((a) => `<span class="${a.me ? 'me' : ''}">${esc(a.name)}${a.corresponding ? ' <i class="fa-regular fa-envelope" title="Corresponding author"></i>' : ''}</span>`).join(', ')} <span class="pm-aff">· ${esc(p.authors[0].aff)}</span></p>
+        <p class="pm-date mono"><i class="fa-regular fa-calendar"></i> ${t('submittedOn')} ${esc(date)}</p>
+        <div class="pm-links">${p.links.map((l) => `<a class="btn btn-sm" href="${esc(l.url)}" target="_blank" rel="noopener"><i class="${esc(l.icon)}"></i> ${esc(l.label)}</a>`).join('')}
+          <button class="btn btn-sm" type="button" data-copy="${esc(p.bibtex)}"><i class="fa-solid fa-quote-right"></i> ${t('cite')}</button></div>
+      </header>
+
+      <section class="pm-sec">
+        <h3 class="mono">TL;DR</h3>
+        <p class="pm-tldr">${esc(L(p.tldr))}</p>
+      </section>
+
+      <section class="pm-sec">
+        <h3 class="mono">${t('keyFindings')}</h3>
+        <div class="pm-findings">${p.findings.map((f) => `
+          <div class="pm-finding"><b class="mono">${esc(f.value)}</b><h4>${esc(L(f.title))}</h4><p>${esc(L(f.text))}</p></div>`).join('')}</div>
+      </section>
+
+      <section class="pm-sec">
+        <h3 class="mono">${t('figures')}</h3>
+        <div class="pm-figs">${p.figures.map((f, i) => `
+          <figure class="pm-fig"><a href="${esc(f.src)}" target="_blank" rel="noopener"><img src="${esc(f.src)}" alt="Figure ${i + 1}" loading="lazy"></a>
+          <figcaption><b>Fig. ${i + 1}.</b> ${esc(L(f.cap))}</figcaption></figure>`).join('')}</div>
+      </section>
+
+      <div class="pm-two">
+        <section class="pm-sec">
+          <h3 class="mono">${t('questions')}</h3>
+          <ul class="pm-list">${p.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>
+        </section>
+        <section class="pm-sec">
+          <h3 class="mono">${t('setup')}</h3>
+          <ul class="pm-list mono">${p.setup.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>
+        </section>
+      </div>
+
+      <section class="pm-sec">
+        <h3 class="mono">Abstract <span class="pm-note">${t('abstractNote')}</span></h3>
+        <p class="pm-abstract">${esc(p.abstract)}</p>
+        <p class="pm-kw">${p.keywords.map((k) => `<span class="chip">${esc(k)}</span>`).join('')}</p>
+      </section>
+
+      <section class="pm-sec">
+        <h3 class="mono">${t('cite')} <span class="pm-note">BibTeX · Zenodo</span></h3>
+        <pre class="pm-bib mono">${esc(p.bibtex)}</pre>
+      </section>`;
+  }
+
+  function initPaperModal() {
+    const dlg = $('#paperModal');
+    if (!dlg) return;
+    const open = (i) => {
+      if (i != null) { paperIdx = i; renderPaperModal(); }
+      if (!dlg.open) dlg.showModal();
+      dlg.querySelector('.pm-scroll').scrollTop = 0;
+      document.body.classList.add('modal-open');
+      if (location.hash !== '#paper') history.replaceState(null, '', '#paper');
+    };
+    const close = () => { if (dlg.open) dlg.close(); };
+    dlg.addEventListener('close', () => {
+      document.body.classList.remove('modal-open');
+      if (location.hash === '#paper') history.replaceState(null, '', location.pathname + location.search);
+    });
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('[data-open-paper]');
+      if (b) open(parseInt(b.dataset.openPaper, 10));
+    });
+    $('#paperClose').addEventListener('click', close);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); }); // click on the backdrop
+    window.__openPaper = open;
+    // shareable link: tanh.online/#paper opens the summary once the visitor is past the intro
+    if (location.hash === '#paper') window.__openPaperAfterIntro = true;
   }
 
   // ================================================================ dock
@@ -483,9 +606,10 @@
         try { document.execCommand('copy'); } catch (e2) {}
         ta.remove();
       }
-      btn.innerHTML = '<i class="fa-solid fa-check"></i>';
-      setTimeout(() => { btn.innerHTML = '<i class="fa-regular fa-copy"></i>'; }, 1400);
-      toast(`${t('copied')}: ${text}`, 'success');
+      if (!btn.dataset.orig) btn.dataset.orig = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-check"></i>' + (btn.textContent.trim() ? ' ' + t('copied') : '');
+      setTimeout(() => { btn.innerHTML = btn.dataset.orig; delete btn.dataset.orig; }, 1400);
+      toast(`${t('copied')}: ${text.length > 48 ? text.slice(0, 45).replace(/\s+/g, ' ') + '…' : text}`, 'success');
     });
   }
 
@@ -534,6 +658,7 @@
         '  <span class="c">about</span>       · giới thiệu         <span class="c">skills</span>     · kỹ năng',
         '  <span class="c">projects</span>    · dự án              <span class="c">ctf</span>        · thành tích CTF',
         '  <span class="c">certs</span>       · chứng chỉ          <span class="c">socials</span>    · liên hệ',
+        '  <span class="c">blog</span>        · bài phân tích',
         '  <span class="c">music</span> [play|pause|next]          <span class="c">theme</span>      · sáng / tối',
         '  <span class="c">lang</span>        · VI / EN            <span class="c">clear</span>      · xoá màn hình',
         '<span class="m">  …và vài easter egg. Thử `cat flag.txt` xem 😉</span>'
@@ -559,7 +684,7 @@
         for (let i = 0; i < rows; i++) lines.push(`<span class="c">${esc((art[i] || '').padEnd(40, ' '))}</span>${info[i] || ''}`);
         return lines.join('\n');
       },
-      research: () => data ? data.research.map((r) => `<span class="${r.state === 'wip' ? 'y' : 'g'}">▸ ${esc(r.title)}</span> <span class="m">[${esc(L(r.status))}]</span>\n  ${esc(L(r.subtitle))}\n  ${r.metrics.map((m) => `<span class="c">${esc(m.value)}</span> ${esc(L(m.label))}`).join('  ·  ')}${r.url ? '\n  ' + link(r.url) : ''}`).join('\n') : '',
+      research: () => data ? data.research.map((r) => `<span class="${r.state === 'wip' ? 'y' : 'g'}">▸ ${esc(L(r.title))}</span> <span class="m">[${esc(L(r.status))}]</span>\n  ${esc(L(r.subtitle))}\n  ${r.metrics.map((m) => `<span class="c">${esc(m.value)}</span> ${esc(L(m.label))}`).join('  ·  ')}${r.url ? '\n  ' + link(r.url) : ''}`).join('\n') : '',
       ace: () => '<span class="y">ACE Cyber Security</span> — founder\n  ' + esc(data ? L(data.projects.find((p) => p.featured).desc) : '') + '\n  ' + link('https://acecyber.id.vn'),
       skills: () => data ? data.skills.map((g) => `<span class="y">${esc(L(g.group).padEnd(16))}</span> ${g.items.map(esc).join(' · ')}`).join('\n') : '',
       projects: () => data ? data.projects.map((p) => `<span class="g">▸ ${esc(p.name)}</span>  ${link(p.url)}\n  <span class="m">${esc(L(p.desc))}</span>`).join('\n') : '',
@@ -567,6 +692,7 @@
       certs: () => data ? data.certs.map((c) => `<span class="r">[${esc(c.short)}]</span> ${esc(c.name)} — ${esc(c.issuer)}\n  ${link(c.url, 'verify →')}`).join('\n') : '',
       socials: () => data ? data.socials.map((s) => `<span class="b">${esc(s.name.padEnd(12))}</span> ${link(s.url)}`).concat([`<span class="b">${'Email'.padEnd(12)}</span> <a href="mailto:${esc(data.contact.email)}">${esc(data.contact.email)}</a>`]).join('\n') : '',
       contact: () => COMMANDS.socials(),
+      blog: () => { location.href = '/blog/'; return 'opening /blog/ …'; },
       ls: () => '<span class="b">projects/</span>  <span class="b">writeups/</span>  <span class="b">homelab/</span>  flag.txt  README.md',
       'cat': (args) => {
         const f = args[0] || '';
